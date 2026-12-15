@@ -8,6 +8,7 @@ date: 2026-12-12
 minutes: 2
 icon: repair
 ---
+
 Seeing water under the indoor unit or a stain on the ceiling is scary. The good news: it usually has a simple fix if you act fast.
 
 ## Why water comes out
