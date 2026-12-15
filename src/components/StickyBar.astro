@@ -8,7 +8,7 @@ const { lang } = Astro.props;
 const t = useT(lang);
 const phone = phoneFor(lang);
 ---
-<div class="fixed inset-x-0 bottom-0 z-50 grid grid-cols-3 border-t border-line bg-white pb-[env(safe-area-inset-bottom)] shadow-[0_-4px_16px_rgba(11,29,54,0.12)] sm:hidden">
+<div data-loc="sticky_bar" class="fixed inset-x-0 bottom-0 z-50 grid grid-cols-3 border-t border-line bg-white pb-[env(safe-area-inset-bottom)] shadow-[0_-4px_16px_rgba(11,29,54,0.12)] sm:hidden">
   <a href={`tel:${phone.tel}`} class="flex flex-col items-center gap-0.5 bg-sun py-2.5 font-display text-xs font-bold text-white" data-track="call">
     <Icon name="phone" /> {t('cta.callShort')}
   </a>

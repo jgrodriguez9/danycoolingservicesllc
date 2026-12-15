@@ -5,7 +5,7 @@ interface Props { lang: Lang }
 const { lang } = Astro.props;
 const t = useT(lang);
 ---
-<section class="bg-brand py-12 text-white sm:py-14">
+<section class="bg-brand py-12 text-white sm:py-14" data-loc="cta_band">
   <div class="container-x flex flex-col gap-6 lg:flex-row lg:items-center lg:justify-between">
     <div>
       <h2 class="text-2xl !text-white sm:text-3xl">{t('band.title')}</h2>

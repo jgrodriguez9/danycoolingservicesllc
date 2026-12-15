@@ -1,7 +1,7 @@
 [
   { "id": "areas", "order": 1,
     "q": { "es": "¿En qué zonas trabajan?", "en": "What areas do you serve?" },
-    "a": { "es": "Todo Tampa y sus alrededores: Seffner, Brandon, Valrico, Riverview, Dover y Plant City. Al norte llegamos hasta Spring Hill y al este hasta Lakeland. Si no ves tu ciudad, escríbenos y te decimos si llegamos.", "en": "All of Tampa and nearby areas: Seffner, Brandon, Valrico, Riverview, Dover and Plant City. North as far as Spring Hill and east as far as Lakeland. If you don't see your city, message us and we'll let you know." } },
+    "a": { "es": "Todo Tampa y sus alrededores: Seffner, Brandon, Valrico, Riverview, Dover y Plant City. Al norte llegamos hasta Spring Hill, al este hasta Lakeland y al oeste a Clearwater y St. Petersburg. Si no ves tu ciudad, escríbenos y te decimos si llegamos.", "en": "All of Tampa and nearby areas: Seffner, Brandon, Valrico, Riverview, Dover and Plant City. North as far as Spring Hill, east as far as Lakeland and west to Clearwater and St. Petersburg. If you don't see your city, message us and we'll let you know." } },
   { "id": "language", "order": 2,
     "q": { "es": "¿Atienden en español?", "en": "Do you speak English?" },
     "a": { "es": "Sí. Te atendemos en español de principio a fin, y también en inglés.", "en": "Yes. We have a dedicated English line, and we also serve customers in Spanish." } },

@@ -27,7 +27,7 @@ const data = {
   <h2 id="cc-title" class="text-xl">{t('confirm.title')}</h2>
   <p class="mt-3 text-base" data-cc-msg></p>
   <!-- Llamada: el otro número como enlace, y Cancelar / Continuar lado a lado -->
-  <p class="mt-2 text-sm text-muted" data-cc-call-alt><span data-cc-call-text></span> <a class="font-display font-bold text-brand underline" data-cc-call-link data-track="call"></a></p>
+  <p class="mt-2 text-sm text-muted" data-cc-call-alt><span data-cc-call-text></span> <a class="font-display font-bold text-brand underline" data-cc-call-link></a></p>
   <!-- WhatsApp: Continuar, escribir en el otro idioma, y Cancelar -->
   <div class="mt-6 flex flex-col gap-3" data-cc-wa-actions>
     <button type="button" class="btn btn-call w-full" data-cc-ok>{t('confirm.ok')}</button>
@@ -72,9 +72,32 @@ const data = {
       const out = text === cfg.greeting[from] ? cfg.greeting[to] : text;
       return `https://wa.me/${cfg.wa[to]}${out ? `?text=${encodeURIComponent(out)}` : ''}`;
     };
-    const ask = (href: string, go: () => void, newTab: boolean) => {
+    /** Dónde está el botón: data-loc, o la sección, o cabecera/pie. */
+    const ctaLocation = (el?: Element | null): string => {
+      if (!el) return 'form';
+      const tagged = el.closest<HTMLElement>('[data-loc]');
+      if (tagged) return tagged.dataset.loc!;
+      if (el.closest('#menu-movil')) return 'menu';
+      if (el.closest('header')) return 'header';
+      if (el.closest('footer')) return 'footer';
+      return el.closest('section[id]')?.id || 'page';
+    };
+    (window as any).ctaLocation = ctaLocation;
+    const track = (name: string, params: Record<string, unknown>) => (window as any).track?.(name, params);
+
+    /** Mide el contacto confirmado. contact_lang = idioma del número al que se llamó o escribió. */
+    const report = (href: string, finalLang: L, switched: boolean, loc: string, form?: Record<string, unknown>) => {
+      const kind = isWa(href) ? 'whatsapp' : 'call';
+      const params = { contact_lang: finalLang, cta_location: loc, switched_lang: switched, ...(form || {}) };
+      if (form) track('generate_lead', { method: 'whatsapp_form', ...params });
+      else track(kind === 'call' ? 'contact_call' : 'contact_whatsapp', params);
+    };
+    let ctx: { href: string; lang: L; loc: string; form?: Record<string, unknown> } | null = null;
+
+    const ask = (href: string, go: () => void, newTab: boolean, loc = 'page', form?: Record<string, unknown>) => {
       const l = langOf(href);
       if (!l) return go();
+      track('contact_dialog_open', { contact_type: isWa(href) ? 'whatsapp' : 'call', contact_lang: l, cta_location: loc });
       const other: L = l === 'es' ? 'en' : 'es';
       msg.textContent = cfg.msg[l];
       const wa = isWa(href);
@@ -84,25 +107,32 @@ const data = {
       callText.textContent = cfg.callAlt[other];
       callLink.textContent = cfg.display[other];
       callLink.href = `tel:${cfg.tel[other]}`;
-      proceed = go;
-      alternative = () => openUrl(altUrl(href, l, other), isWa(href) || newTab);
+      ctx = { href, lang: l, loc, form };
+      proceed = () => { report(href, l, false, loc, form); go(); };
+      alternative = () => { report(href, other, true, loc, form); openUrl(altUrl(href, l, other), isWa(href) || newTab); };
       dlg.showModal();
     };
-    (window as any).confirmContact = (href: string, go: () => void) => ask(href, go, true);
+    // Formulario: confirmContact(url, go, { service, city, home_type })
+    (window as any).confirmContact = (href: string, go: () => void, form?: Record<string, unknown>) => ask(href, go, true, 'quote_form', form || {});
 
     document.addEventListener('click', (e) => {
       const a = (e.target as HTMLElement).closest<HTMLAnchorElement>('a[href^="tel:"], a[href*="wa.me/"]');
       if (!a || dlg.contains(a) || !langOf(a.href)) return;
       e.preventDefault();
       const newTab = a.target === '_blank';
-      ask(a.href, () => openUrl(a.href, newTab), newTab);
+      ask(a.href, () => openUrl(a.href, newTab), newTab, ctaLocation(a));
     });
-    const close = () => { dlg.close(); proceed = null; alternative = null; };
+    const close = () => { dlg.close(); proceed = null; alternative = null; ctx = null; };
+    const cancel = () => {
+      if (ctx) track('contact_cancel', { contact_type: isWa(ctx.href) ? 'whatsapp' : 'call', contact_lang: ctx.lang, cta_location: ctx.loc });
+      close();
+    };
     dlg.querySelectorAll('[data-cc-ok]').forEach((b) => b.addEventListener('click', () => { const go = proceed; close(); go?.(); }));
     altBtn.addEventListener('click', () => { const go = alternative; close(); go?.(); });
-    dlg.querySelectorAll('[data-cc-cancel]').forEach((b) => b.addEventListener('click', close));
-    callLink.addEventListener('click', () => dlg.close());
+    dlg.querySelectorAll('[data-cc-cancel]').forEach((b) => b.addEventListener('click', cancel));
+    // Enlace al otro número dentro del aviso de llamada.
+    callLink.addEventListener('click', () => { if (ctx) report(ctx.href, ctx.lang === 'es' ? 'en' : 'es', true, ctx.loc); close(); });
     // Toque fuera del cuadro: cerrar.
-    dlg.addEventListener('click', (e) => { if (e.target === dlg) close(); });
+    dlg.addEventListener('click', (e) => { if (e.target === dlg) cancel(); });
   }
 </script>

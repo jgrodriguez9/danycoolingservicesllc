@@ -11,7 +11,7 @@ const services = defineCollection({
   loader: file('src/content/services.json'),
   schema: z.object({
     order: z.number(),
-    icon: z.enum(['repair', 'install', 'maintenance']),
+    icon: z.enum(['repair', 'install', 'maintenance', 'camera']),
     slug: localized,
     name: localized,
     short: localized,

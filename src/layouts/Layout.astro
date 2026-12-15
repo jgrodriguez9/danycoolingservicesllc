@@ -67,6 +67,36 @@ const business = {
     <meta property="og:image" content={abs('/og.png')} />
     <meta name="twitter:card" content="summary_large_image" />
     <script type="application/ld+json" set:html={JSON.stringify(business)} />
+    {site.searchConsole.verification && <meta name="google-site-verification" content={site.searchConsole.verification} />}
+    {/* Medición: Google Tag Manager si hay gtmId; si no, GA4 directo si hay ga4Id. Sin ID no se carga nada. */}
+    {site.analytics.gtmId ? (
+      <script is:inline define:vars={{ id: site.analytics.gtmId }}>
+        (function (w, d, s, l, i) { w[l] = w[l] || []; w[l].push({ 'gtm.start': new Date().getTime(), event: 'gtm.js' });
+          var f = d.getElementsByTagName(s)[0], j = d.createElement(s); j.async = true; j.src = 'https://www.googletagmanager.com/gtm.js?id=' + i;
+          f.parentNode.insertBefore(j, f); })(window, document, 'script', 'dataLayer', id);
+      </script>
+    ) : site.analytics.ga4Id && (
+      <>
+        <script is:inline async src={`https://www.googletagmanager.com/gtag/js?id=${site.analytics.ga4Id}`}></script>
+        <script is:inline define:vars={{ id: site.analytics.ga4Id }}>
+          window.dataLayer = window.dataLayer || [];
+          function gtag() { dataLayer.push(arguments); }
+          window.gtag = gtag;
+          gtag('js', new Date());
+          gtag('config', id);
+        </script>
+      </>
+    )}
+    <script is:inline define:vars={{ lang }}>
+      // track(evento, datos): manda el evento a GTM (dataLayer) y a GA4 (gtag) si están instalados.
+      // Todos los eventos llevan page_lang (idioma de la página).
+      window.track = function (name, params) {
+        var p = Object.assign({ page_lang: lang, page_path: location.pathname }, params || {});
+        window.dataLayer = window.dataLayer || [];
+        if (window.gtag) window.gtag('event', name, p);
+        else window.dataLayer.push(Object.assign({ event: name }, p));
+      };
+    </script>
     <script is:inline define:vars={{ lang, altUrl: alternates[other] }}>
       // Idioma según el navegador: en la primera visita, si el navegador está en el
       // otro idioma, se abre esa versión. Si la persona elige un idioma con el botón,
@@ -100,13 +130,13 @@ const business = {
     <StickyBar lang={lang} />
     <ContactConfirm lang={lang} />
     <script>
-      // Medición: cada toque en Llamar, WhatsApp o Cotizar se manda como evento
-      // a Google Analytics / Tag Manager cuando estén instalados.
+      // Medición de toques (intención). Las llamadas y WhatsApp CONFIRMADOS se miden
+      // en ContactConfirm.astro (contact_call / contact_whatsapp / generate_lead).
       document.addEventListener('click', (e) => {
         const el = (e.target as HTMLElement).closest<HTMLElement>('[data-track]');
         if (!el) return;
         const w = window as any;
-        (w.dataLayer = w.dataLayer || []).push({ event: 'cta_click', cta: el.dataset.track, page: location.pathname });
+        w.track?.('cta_click', { cta: el.dataset.track, cta_location: w.ctaLocation?.(el) });
       });
     </script>
   </body>

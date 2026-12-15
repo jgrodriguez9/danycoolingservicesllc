@@ -16,8 +16,8 @@
       "en": "Not cooling, leaking, noisy or won't turn on. We find the problem and fix it."
     },
     "intro": {
-      "es": "Cuando el aire falla en Florida no se puede esperar. Revisamos tu equipo, te explicamos qué tiene en palabras sencillas y te damos el precio antes de empezar.",
-      "en": "When the AC fails in Florida, you can't wait. We check your system, explain the problem in plain words and give you the price before we start."
+      "es": "Cuando el aire falla en Tampa no se puede esperar. Revisamos tu equipo, te explicamos qué tiene en palabras sencillas y te damos el precio antes de empezar.",
+      "en": "When the AC fails in Tampa, you can't wait. We check your system, explain the problem in plain words and give you the price before we start."
     },
     "points": {
       "es": [
@@ -157,6 +157,61 @@
         "Use less power",
         "Extend the life of your system",
         "Breathe cleaner air at home"
+      ]
+    }
+  },
+  {
+    "id": "duct-cleaning",
+    "order": 4,
+    "icon": "camera",
+    "slug": {
+      "es": "limpieza-de-ductos",
+      "en": "air-duct-cleaning"
+    },
+    "name": {
+      "es": "Limpieza de ductos",
+      "en": "Air duct cleaning"
+    },
+    "short": {
+      "es": "Limpiamos los ductos con una máquina con cámara, para que veas cómo estaban y cómo quedan.",
+      "en": "We clean your ducts with a machine that has a built-in camera, so you can see them before and after."
+    },
+    "intro": {
+      "es": "Con el tiempo los ductos juntan polvo, pelo de mascota y suciedad, y el aire lo reparte por toda la casa. Usamos una máquina con cámara incorporada: primero revisamos los ductos por dentro, después los limpiamos y al final te mostramos cómo quedaron.",
+      "en": "Over time your ducts collect dust, pet hair and dirt, and the AC spreads it through the whole house. We use a machine with a built-in camera: first we inspect the ducts from the inside, then we clean them, and at the end we show you how they look."
+    },
+    "points": {
+      "es": [
+        "Revisión por dentro con cámara",
+        "Limpieza con máquina especial",
+        "Ves el antes y el después",
+        "Atención en español y en inglés"
+      ],
+      "en": [
+        "Camera inspection inside the ducts",
+        "Cleaning with a professional machine",
+        "You see the before and after",
+        "Service in Spanish and English"
+      ]
+    },
+    "signsTitle": {
+      "es": "Te conviene limpiar los ductos si…",
+      "en": "It's time to clean your ducts if…"
+    },
+    "signs": {
+      "es": [
+        "Sale polvo por las rejillas",
+        "Hay mucho polvo en la casa aunque limpies",
+        "Sientes mal olor cuando prende el aire",
+        "Tienes mascotas o hiciste una remodelación",
+        "Nunca los has limpiado"
+      ],
+      "en": [
+        "Dust comes out of the vents",
+        "Your home gets dusty even after cleaning",
+        "You notice a bad smell when the AC turns on",
+        "You have pets or just remodeled",
+        "They have never been cleaned"
       ]
     }
   }

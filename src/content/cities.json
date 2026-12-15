@@ -7,5 +7,7 @@
   {"id": "dover", "order": 6, "name": "Dover", "note": {"es": "Llegamos a Dover y a las comunidades cercanas para reparación, instalación y mantenimiento.", "en": "We come to Dover and nearby communities for repairs, installations and maintenance."}},
   {"id": "plant-city", "order": 7, "name": "Plant City", "note": {"es": "Atendemos casas en Plant City, de camino hacia Lakeland.", "en": "We serve homes in Plant City, on the way to Lakeland."}},
   {"id": "lakeland", "order": 8, "name": "Lakeland", "note": {"es": "Llegamos hasta Lakeland, el límite este de nuestra zona de servicio.", "en": "We go as far as Lakeland, the east edge of our service area."}},
-  {"id": "spring-hill", "order": 9, "name": "Spring Hill", "note": {"es": "Subimos hasta Spring Hill, el límite norte de nuestra zona de servicio.", "en": "We go north as far as Spring Hill, the north edge of our service area."}}
+  {"id": "spring-hill", "order": 9, "name": "Spring Hill", "note": {"es": "Subimos hasta Spring Hill, el límite norte de nuestra zona de servicio.", "en": "We go north as far as Spring Hill, the north edge of our service area."}},
+  {"id": "clearwater", "order": 10, "name": "Clearwater", "note": {"es": "Cruzamos la bahía hasta Clearwater para reparación, instalación, mantenimiento y limpieza de ductos.", "en": "We cross the bay to Clearwater for repairs, installations, maintenance and duct cleaning."}},
+  {"id": "st-petersburg", "order": 11, "name": "St. Petersburg", "note": {"es": "Atendemos casas en St. Petersburg, del otro lado de la bahía.", "en": "We serve homes in St. Petersburg, across the bay."}}
 ]

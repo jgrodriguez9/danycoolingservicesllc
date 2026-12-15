@@ -24,7 +24,7 @@ const ld = {
 ---
 <Layout lang={lang} title={title} description={description} alternates={{ es: serviceUrl('es', s.slug.es), en: serviceUrl('en', s.slug.en) }}>
   <script slot="head" type="application/ld+json" set:html={JSON.stringify(ld)} />
-  <section class="bg-gradient-to-b from-sky to-white">
+  <section class="bg-gradient-to-b from-sky to-white" data-loc="service_hero">
     <div class="container-x py-12 sm:py-16">
       <a href={`${routes[lang].home}#servicios`} class="font-display text-sm font-bold text-brand hover:underline">← {t('service.back')}</a>
       <h1 class="mt-4 max-w-3xl text-4xl leading-tight sm:text-5xl">{s.name[lang]}</h1>

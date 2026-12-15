@@ -56,5 +56,14 @@
     "followers": 3843,
     "likes": 16600,
     "asOf": "2026-12-14"
+  },
+  "analytics": {
+    "_nota": "Pega aquí el ID de Google Tag Manager (GTM-XXXX) o, si no usas GTM, el de GA4 (G-XXXX). Con uno basta.",
+    "gtmId": "",
+    "ga4Id": ""
+  },
+  "searchConsole": {
+    "_nota": "Solo si verificas con etiqueta HTML. Con verificación por DNS déjalo vacío.",
+    "verification": ""
   }
 }

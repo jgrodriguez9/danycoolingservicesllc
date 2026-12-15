@@ -87,7 +87,8 @@ const label = 'block font-display text-sm font-bold text-night';
       const go = () => window.open(url, '_blank', 'noopener');
       // Aviso de idioma antes de abrir WhatsApp (ver ContactConfirm.astro).
       const confirmContact = (window as any).confirmContact;
-      confirmContact ? confirmContact(url, go) : go();
+      const lead = { service: String(d.get('need')), city: String(d.get('city')), home_type: String(d.get('for')) };
+      confirmContact ? confirmContact(url, go, lead) : go();
     });
   });
 </script>
