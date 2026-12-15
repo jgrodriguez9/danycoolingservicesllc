@@ -1,0 +1,22 @@
+---
+import Icon from './Icon.astro';
+import { useT, routes, type Lang } from '@/i18n/ui';
+import { phoneFor, waLink, waGreeting } from '@/lib/site';
+interface Props { lang: Lang; onDark?: boolean; quote?: boolean }
+const { lang, onDark = false, quote = true } = Astro.props;
+const t = useT(lang);
+const phone = phoneFor(lang);
+---
+<div class="flex flex-col gap-3 sm:flex-row sm:flex-wrap">
+  <a class="btn btn-call" href={`tel:${phone.tel}`} data-track="call">
+    <Icon name="phone" /> {t('cta.call')} · {phone.display}
+  </a>
+  <a class="btn btn-wa" href={waLink(lang, waGreeting(lang))} target="_blank" rel="noopener" data-track="whatsapp">
+    <Icon name="chat" /> {t('cta.whatsapp')}
+  </a>
+  {quote && (
+    <a class:list={['btn', onDark ? 'btn-white' : 'btn-outline']} href={`${routes[lang].home}#cotizacion`} data-track="quote">
+      <Icon name="doc" /> {t('cta.quote')}
+    </a>
+  )}
+</div>

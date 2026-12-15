@@ -1,0 +1,60 @@
+{
+  "name": "Dany Cooling Services LLC",
+  "shortName": "Dany Cooling Services",
+  "url": "https://danycoolingservices.com",
+  "email": "",
+  "phones": {
+    "es": {
+      "display": "(813) 499-5941",
+      "tel": "+18134995941"
+    },
+    "en": {
+      "display": "(813) 521-0110",
+      "tel": "+18135210110"
+    }
+  },
+  "whatsapp": {
+    "es": "18134995941",
+    "en": "18135210110"
+  },
+  "license": "",
+  "insured": false,
+  "foundedYear": 2023,
+  "region": "FL",
+  "baseCity": "Tampa",
+  "hours": [
+    {
+      "days": [
+        "Monday",
+        "Tuesday",
+        "Wednesday",
+        "Thursday",
+        "Friday"
+      ],
+      "opens": "06:00",
+      "closes": "22:00"
+    }
+  ],
+  "google": {
+    "profileUrl": "https://www.google.com/maps?cid=16382926795375861141",
+    "rating": 5.0,
+    "reviewCount": 26,
+    "asOf": "2026-12-14",
+    "reviewUrl": ""
+  },
+  "social": {
+    "tiktok": "https://www.tiktok.com/@danycooling_services_llc",
+    "instagram": "https://www.instagram.com/danycooling_services_llc/",
+    "facebook": "https://www.facebook.com/p/Dany-Cooling-Services-LLC-61579264778735/"
+  },
+  "features": {
+    "maintenancePlan": false,
+    "videos": false
+  },
+  "tiktok": {
+    "handle": "@danycooling_services_llc",
+    "followers": 3843,
+    "likes": 16600,
+    "asOf": "2026-12-14"
+  }
+}

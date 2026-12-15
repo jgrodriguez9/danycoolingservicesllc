@@ -1,0 +1,21 @@
+---
+// Barra fija en celular: Llamar, WhatsApp y Cotizar siempre a la mano.
+import Icon from './Icon.astro';
+import { useT, routes, type Lang } from '@/i18n/ui';
+import { phoneFor, waLink, waGreeting } from '@/lib/site';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = useT(lang);
+const phone = phoneFor(lang);
+---
+<div class="fixed inset-x-0 bottom-0 z-50 grid grid-cols-3 border-t border-line bg-white pb-[env(safe-area-inset-bottom)] shadow-[0_-4px_16px_rgba(11,29,54,0.12)] sm:hidden">
+  <a href={`tel:${phone.tel}`} class="flex flex-col items-center gap-0.5 bg-sun py-2.5 font-display text-xs font-bold text-white" data-track="call">
+    <Icon name="phone" /> {t('cta.callShort')}
+  </a>
+  <a href={waLink(lang, waGreeting(lang))} target="_blank" rel="noopener" class="flex flex-col items-center gap-0.5 bg-whatsapp py-2.5 font-display text-xs font-bold text-white" data-track="whatsapp">
+    <Icon name="chat" /> {t('cta.whatsapp')}
+  </a>
+  <a href={`${routes[lang].home}#cotizacion`} class="flex flex-col items-center gap-0.5 py-2.5 font-display text-xs font-bold text-brand" data-track="quote">
+    <Icon name="doc" /> {t('cta.quoteShort')}
+  </a>
+</div>

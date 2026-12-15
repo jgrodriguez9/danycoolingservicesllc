@@ -1,0 +1,29 @@
+---
+// Tarjetas de prueba social: Google (nota y opiniones) y TikTok (me gusta y seguidores).
+// Las cifras salen de src/data/site.json y deben ser siempre las reales de cada perfil.
+import GoogleCard from './GoogleCard.astro';
+import icons from '@/data/social-icons.json';
+import { useT, type Lang } from '@/i18n/ui';
+import { site } from '@/lib/site';
+interface Props { lang: Lang; class?: string }
+const { lang, class: cls = '' } = Astro.props;
+const t = useT(lang);
+const nf = new Intl.NumberFormat(lang === 'es' ? 'es-US' : 'en-US');
+// 16600 → "16.6 mil" / "16.6K"
+const compact = (n: number) => (n >= 10000 ? `${(Math.floor(n / 100) / 10).toFixed(1)}${lang === 'es' ? ' ' : ''}${t('proof.k')}` : nf.format(n));
+const card = 'flex flex-col justify-center rounded-2xl bg-white px-3.5 py-3 text-night sm:px-5 sm:py-4 shadow-lg shadow-night/20 transition hover:-translate-y-0.5';
+---
+<div class:list={['grid max-w-sm grid-cols-2 gap-2.5 sm:flex sm:max-w-none sm:gap-3', cls]}>
+  <GoogleCard lang={lang} />
+  <a href={site.social.tiktok} target="_blank" rel="noopener" class={card} data-track="social-tiktok">
+    <span class="flex items-center gap-2">
+      <svg class="size-5 sm:size-6" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d={icons.tiktok} /></svg>
+      <span class="font-display text-base font-bold text-ink sm:text-lg">TikTok</span>
+    </span>
+    <span class="mt-1.5 flex items-center gap-1 sm:gap-2">
+      <span class="whitespace-nowrap rounded bg-line px-1 py-0.5 font-display text-sm font-extrabold leading-none sm:px-1.5 sm:text-base">{compact(site.tiktok.likes)}</span>
+      <span class="whitespace-nowrap font-display text-xs font-bold text-sun sm:text-sm">♥<span class="max-[359px]:sr-only"> {t('proof.likes')}</span></span>
+    </span>
+    <span class="mt-1.5 font-display text-xs font-bold sm:text-sm">{nf.format(site.tiktok.followers)} {t('proof.followers')}</span>
+  </a>
+</div>

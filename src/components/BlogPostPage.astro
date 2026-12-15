@@ -1,0 +1,54 @@
+---
+import { getCollection, render, type CollectionEntry } from 'astro:content';
+import Layout from '@/layouts/Layout.astro';
+import CtaButtons from './CtaButtons.astro';
+import PostCard from './PostCard.astro';
+import { useT, routes, blogUrl, type Lang } from '@/i18n/ui';
+import { getPosts, formatDate } from '@/lib/blog';
+import { site } from '@/lib/site';
+interface Props { lang: Lang; post: CollectionEntry<'blog'> }
+const { lang, post } = Astro.props;
+const t = useT(lang);
+const p = post.data;
+const { Content } = await render(post);
+// La misma nota en el otro idioma, para el botón ES/EN y hreflang.
+const other = (await getCollection('blog', (x) => x.data.key === p.key && x.data.lang !== lang))[0];
+const alternates = {
+  es: lang === 'es' ? blogUrl('es', p.slug) : other ? blogUrl('es', other.data.slug) : routes.es.blog,
+  en: lang === 'en' ? blogUrl('en', p.slug) : other ? blogUrl('en', other.data.slug) : routes.en.blog,
+};
+const more = (await getPosts(lang)).filter((x) => x.id !== post.id).slice(0, 3);
+const ld = {
+  '@context': 'https://schema.org', '@type': 'BlogPosting', headline: p.title, description: p.description,
+  datePublished: p.date.toISOString(), inLanguage: lang,
+  author: { '@type': 'Organization', name: site.name }, publisher: { '@id': `${site.url}/#business` },
+  mainEntityOfPage: new URL(blogUrl(lang, p.slug), Astro.site).href,
+};
+---
+<Layout lang={lang} title={`${p.title} | ${site.shortName}`} description={p.description} alternates={alternates}>
+  <script slot="head" type="application/ld+json" set:html={JSON.stringify(ld)} />
+  <article>
+    <header class="bg-gradient-to-b from-sky to-white">
+      <div class="container-x max-w-3xl py-12 sm:py-16">
+        <a href={routes[lang].blog} class="font-display text-sm font-bold text-brand hover:underline">← {t('blog.back')}</a>
+        <h1 class="mt-4 text-3xl leading-tight sm:text-5xl">{p.title}</h1>
+        <p class="mt-4 text-lg text-muted">{p.description}</p>
+        <p class="mt-5 text-sm font-semibold uppercase tracking-wider text-muted">{formatDate(p.date, lang)} · {p.minutes} {t('blog.min')}</p>
+      </div>
+    </header>
+    <div class="prose-dany container-x max-w-3xl pb-12">
+      <Content />
+    </div>
+    <div class="container-x max-w-3xl pb-16">
+      <div class="rounded-2xl bg-night p-7 sm:p-9">
+        <h2 class="mb-5 text-2xl !text-white">{t('blog.help')}</h2>
+        <CtaButtons lang={lang} onDark />
+      </div>
+    </div>
+  </article>
+  <section class="section bg-sky">
+    <div class="container-x grid gap-6 md:grid-cols-3">
+      {more.map((m) => <PostCard lang={lang} post={m} />)}
+    </div>
+  </section>
+</Layout>

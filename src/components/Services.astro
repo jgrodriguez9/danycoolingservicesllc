@@ -1,0 +1,25 @@
+---
+import { getCollection } from 'astro:content';
+import Icon from './Icon.astro';
+import { useT, serviceUrl, type Lang } from '@/i18n/ui';
+interface Props { lang: Lang; title?: string }
+const { lang, title } = Astro.props;
+const t = useT(lang);
+const services = (await getCollection('services')).sort((a, b) => a.data.order - b.data.order);
+---
+<section id="servicios" class="section !pt-16">
+  <div class="container-x">
+    <p class="eyebrow">{t('services.eyebrow')}</p>
+    <h2 class="max-w-2xl text-3xl sm:text-4xl">{title ?? t('services.title')}</h2>
+    <div class="-mx-4 mt-7 flex snap-x snap-mandatory gap-4 overflow-x-auto scroll-px-4 px-4 py-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden sm:mx-0 sm:mt-9 sm:grid sm:grid-cols-2 sm:gap-5 sm:overflow-visible sm:p-0 lg:grid-cols-3">
+      {services.map((s) => (
+        <a href={serviceUrl(lang, s.data.slug[lang])} class="card group flex w-[calc((100vw-3rem)/1.2)] shrink-0 snap-start flex-col transition sm:w-auto sm:shrink hover:-translate-y-0.5 hover:border-brand-light hover:shadow-md">
+          <span class="mb-4 inline-flex size-12 items-center justify-center rounded-xl bg-sky text-brand"><Icon name={s.data.icon} class="size-6" /></span>
+          <h3 class="text-lg">{s.data.name[lang]}</h3>
+          <p class="mt-2 flex-1 text-sm text-muted">{s.data.short[lang]}</p>
+          <span class="mt-4 inline-flex items-center gap-1 font-display text-sm font-bold text-brand">{t('services.more')} <Icon name="arrow" class="size-4 transition group-hover:translate-x-1" /></span>
+        </a>
+      ))}
+    </div>
+  </div>
+</section>

@@ -1,0 +1,113 @@
+---
+import '@/styles/global.css';
+import Header from '@/components/Header.astro';
+import Footer from '@/components/Footer.astro';
+import ContactConfirm from '@/components/ContactConfirm.astro';
+import StickyBar from '@/components/StickyBar.astro';
+import { site } from '@/lib/site';
+import cities from '@/content/cities.json';
+import type { Lang } from '@/i18n/ui';
+
+interface Props {
+  lang: Lang;
+  title: string;
+  description: string;
+  /** Ruta de esta misma página en cada idioma, para hreflang y el botón ES/EN. */
+  alternates: { es: string; en: string };
+  noindex?: boolean;
+}
+const { lang, title, description, alternates, noindex = false } = Astro.props;
+const abs = (path: string) => new URL(path, Astro.site).href;
+const canonical = abs(alternates[lang]);
+const other: Lang = lang === 'es' ? 'en' : 'es';
+const dayCodes: Record<string, string> = { Monday: 'Mo', Tuesday: 'Tu', Wednesday: 'We', Thursday: 'Th', Friday: 'Fr', Saturday: 'Sa', Sunday: 'Su' };
+
+// Datos estructurados del negocio. Sin estrellas: Google no las muestra para reseñas propias.
+const business = {
+  '@context': 'https://schema.org',
+  '@type': 'HVACBusiness',
+  '@id': `${site.url}/#business`,
+  name: site.name,
+  url: site.url,
+  image: abs('/logo.svg'),
+  logo: abs('/logo.svg'),
+  telephone: site.phones.es.tel,
+  ...(site.email && { email: site.email }),
+  address: { '@type': 'PostalAddress', addressLocality: site.baseCity, addressRegion: site.region, addressCountry: 'US' },
+  areaServed: cities.map(({ name }) => ({ '@type': 'City', name: `${name}, FL` })),
+  knowsLanguage: ['es', 'en'],
+  contactPoint: [
+    { '@type': 'ContactPoint', telephone: site.phones.es.tel, contactType: 'customer service', availableLanguage: 'Spanish' },
+    { '@type': 'ContactPoint', telephone: site.phones.en.tel, contactType: 'customer service', availableLanguage: 'English' },
+  ],
+  openingHoursSpecification: site.hours.map((h) => ({ '@type': 'OpeningHoursSpecification', dayOfWeek: h.days, opens: h.opens, closes: h.closes })),
+  sameAs: [...Object.values(site.social), site.google.profileUrl].filter(Boolean),
+};
+---
+<!doctype html>
+<html lang={lang}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <link rel="alternate" hreflang="es" href={abs(alternates.es)} />
+    <link rel="alternate" hreflang="en" href={abs(alternates.en)} />
+    <link rel="alternate" hreflang="x-default" href={abs(alternates.es)} />
+    {noindex && <meta name="robots" content="noindex" />}
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="theme-color" content="#1f4492" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={site.shortName} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:locale" content={lang === 'es' ? 'es_US' : 'en_US'} />
+    <meta property="og:image" content={abs('/og.png')} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <script type="application/ld+json" set:html={JSON.stringify(business)} />
+    <script is:inline define:vars={{ lang, altUrl: alternates[other] }}>
+      // Idioma según el navegador: en la primera visita, si el navegador está en el
+      // otro idioma, se abre esa versión. Si la persona elige un idioma con el botón,
+      // se respeta su elección. Los buscadores no se redirigen.
+      (function () {
+        try {
+          var saved = localStorage.getItem('lang');
+          var bot = /bot|crawl|spider|slurp|lighthouse|headless|preview/i.test(navigator.userAgent);
+          var want = saved || ((navigator.language || 'es').toLowerCase().indexOf('es') === 0 ? 'es' : 'en');
+          if (!bot && want !== lang && (saved || !sessionStorage.getItem('langChecked'))) {
+            sessionStorage.setItem('langChecked', '1');
+            location.replace(altUrl + location.hash);
+          }
+          sessionStorage.setItem('langChecked', '1');
+          document.addEventListener('click', function (e) {
+            var a = e.target.closest && e.target.closest('[data-lang-switch]');
+            if (a) localStorage.setItem('lang', a.getAttribute('data-lang-switch'));
+          });
+        } catch (e) {}
+      })();
+    </script>
+    <slot name="head" />
+  </head>
+  <body>
+    <a href="#contenido" class="sr-only focus:not-sr-only focus:absolute focus:left-2 focus:top-2 focus:z-50 focus:rounded focus:bg-white focus:px-3 focus:py-2">
+      {lang === 'es' ? 'Saltar al contenido' : 'Skip to content'}
+    </a>
+    <Header lang={lang} altUrl={alternates[other]} />
+    <main id="contenido"><slot /></main>
+    <Footer lang={lang} />
+    <StickyBar lang={lang} />
+    <ContactConfirm lang={lang} />
+    <script>
+      // Medición: cada toque en Llamar, WhatsApp o Cotizar se manda como evento
+      // a Google Analytics / Tag Manager cuando estén instalados.
+      document.addEventListener('click', (e) => {
+        const el = (e.target as HTMLElement).closest<HTMLElement>('[data-track]');
+        if (!el) return;
+        const w = window as any;
+        (w.dataLayer = w.dataLayer || []).push({ event: 'cta_click', cta: el.dataset.track, page: location.pathname });
+      });
+    </script>
+  </body>
+</html>

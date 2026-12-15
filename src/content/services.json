@@ -1,0 +1,163 @@
+[
+  {
+    "id": "repair",
+    "order": 1,
+    "icon": "repair",
+    "slug": {
+      "es": "reparacion-de-aire-acondicionado",
+      "en": "ac-repair"
+    },
+    "name": {
+      "es": "Reparación de aire acondicionado",
+      "en": "AC repair"
+    },
+    "short": {
+      "es": "No enfría, gotea, hace ruido o no prende. Encontramos la falla y la arreglamos.",
+      "en": "Not cooling, leaking, noisy or won't turn on. We find the problem and fix it."
+    },
+    "intro": {
+      "es": "Cuando el aire falla en Florida no se puede esperar. Revisamos tu equipo, te explicamos qué tiene en palabras sencillas y te damos el precio antes de empezar.",
+      "en": "When the AC fails in Florida, you can't wait. We check your system, explain the problem in plain words and give you the price before we start."
+    },
+    "points": {
+      "es": [
+        "Diagnóstico claro, sin sorpresas",
+        "Precio antes de empezar el trabajo",
+        "Equipos centrales y mini split",
+        "Atención en español y en inglés"
+      ],
+      "en": [
+        "Clear diagnosis, no surprises",
+        "Price before any work starts",
+        "Central systems and mini splits",
+        "Service in Spanish and English"
+      ]
+    },
+    "signsTitle": {
+      "es": "Llámanos si tu aire…",
+      "en": "Call us if your AC…"
+    },
+    "signs": {
+      "es": [
+        "Sopla aire caliente o no enfría como antes",
+        "Gotea agua dentro de la casa",
+        "Hace ruidos raros o huele mal",
+        "Se apaga solo o no prende",
+        "Subió mucho la cuenta de luz"
+      ],
+      "en": [
+        "Blows warm air or doesn't cool like before",
+        "Leaks water inside the house",
+        "Makes strange noises or smells bad",
+        "Shuts off by itself or won't start",
+        "Made your power bill jump"
+      ]
+    }
+  },
+  {
+    "id": "installation",
+    "order": 2,
+    "icon": "install",
+    "slug": {
+      "es": "instalacion-de-aire-acondicionado",
+      "en": "ac-installation"
+    },
+    "name": {
+      "es": "Instalación de aire acondicionado",
+      "en": "AC installation"
+    },
+    "short": {
+      "es": "Equipos centrales y mini split, instalados bien desde el primer día.",
+      "en": "Central systems and mini splits, installed right the first time."
+    },
+    "intro": {
+      "es": "Un equipo mal instalado gasta más luz y dura menos. Te ayudamos a escoger el tamaño correcto para tu espacio y lo dejamos funcionando como debe.",
+      "en": "A poorly installed system uses more power and wears out sooner. We help you pick the right size for your space and leave it running the way it should."
+    },
+    "points": {
+      "es": [
+        "Te recomendamos el tamaño correcto",
+        "Equipos centrales y mini split",
+        "Dejamos todo limpio y probado",
+        "Te explicamos cómo cuidarlo"
+      ],
+      "en": [
+        "We recommend the right size",
+        "Central systems and mini splits",
+        "We leave everything clean and tested",
+        "We show you how to care for it"
+      ]
+    },
+    "signsTitle": {
+      "es": "Puede ser hora de cambiar tu equipo si…",
+      "en": "It may be time to replace your system if…"
+    },
+    "signs": {
+      "es": [
+        "Tiene más de 10 a 15 años",
+        "Se daña seguido",
+        "Unas habitaciones enfrían y otras no",
+        "La reparación cuesta casi lo mismo que un equipo nuevo"
+      ],
+      "en": [
+        "It's more than 10 to 15 years old",
+        "It breaks down often",
+        "Some rooms cool and others don't",
+        "The repair costs almost as much as a new unit"
+      ]
+    }
+  },
+  {
+    "id": "maintenance",
+    "order": 3,
+    "icon": "maintenance",
+    "slug": {
+      "es": "mantenimiento-de-aire-acondicionado",
+      "en": "ac-maintenance"
+    },
+    "name": {
+      "es": "Mantenimiento de aire acondicionado",
+      "en": "AC maintenance"
+    },
+    "short": {
+      "es": "Limpieza y revisión para que tu equipo dure más y gaste menos luz.",
+      "en": "Cleaning and tune-ups so your system lasts longer and uses less power."
+    },
+    "intro": {
+      "es": "La mayoría de las fallas se pueden evitar con una revisión a tiempo. Limpiamos y revisamos tu equipo para encontrar los problemas antes de que se conviertan en una reparación cara.",
+      "en": "Most breakdowns can be avoided with a timely check. We clean and inspect your system to catch problems before they become an expensive repair."
+    },
+    "points": {
+      "es": [
+        "Limpieza del equipo y del drenaje",
+        "Revisión de piezas y conexiones",
+        "Te decimos cómo está tu equipo",
+        "Ideal antes del verano"
+      ],
+      "en": [
+        "Unit and drain line cleaning",
+        "Parts and connections check",
+        "We tell you how your system is doing",
+        "Best done before summer"
+      ]
+    },
+    "signsTitle": {
+      "es": "Un mantenimiento te ayuda a…",
+      "en": "A tune-up helps you…"
+    },
+    "signs": {
+      "es": [
+        "Evitar que el aire falle en pleno calor",
+        "Gastar menos luz",
+        "Alargar la vida del equipo",
+        "Respirar aire más limpio en casa"
+      ],
+      "en": [
+        "Avoid a breakdown on the hottest day",
+        "Use less power",
+        "Extend the life of your system",
+        "Breathe cleaner air at home"
+      ]
+    }
+  }
+]

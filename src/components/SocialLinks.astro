@@ -1,0 +1,23 @@
+---
+// Iconos de redes sociales (trazos oficiales de Simple Icons).
+import icons from '@/data/social-icons.json';
+import { site, waLink } from '@/lib/site';
+import type { Lang } from '@/i18n/ui';
+interface Props { class?: string; size?: string; whatsapp?: boolean; lang?: Lang }
+const { class: cls = '', size = 'size-5', whatsapp = true, lang = 'es' } = Astro.props;
+const labels: Record<string, string> = { tiktok: 'TikTok', instagram: 'Instagram', facebook: 'Facebook', whatsapp: 'WhatsApp', google: 'Google' };
+const links = [
+  ...Object.entries(site.social).filter(([, url]) => url),
+  ['google', site.google.profileUrl],
+  ...(whatsapp ? [['whatsapp', waLink(lang)]] : []),
+] as [keyof typeof icons, string][];
+---
+<ul class:list={['flex items-center gap-2', cls]}>
+  {links.map(([name, url]) => (
+    <li>
+      <a href={url} target="_blank" rel="noopener" aria-label={labels[name]} title={labels[name]} class="inline-flex size-9 items-center justify-center rounded-full bg-white/10 text-white transition hover:bg-white hover:text-brand" data-track={`social-${name}`}>
+        <svg class={size} viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d={icons[name]} /></svg>
+      </a>
+    </li>
+  ))}
+</ul>

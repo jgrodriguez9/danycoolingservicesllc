@@ -1,0 +1,10 @@
+---
+import { getCollection } from 'astro:content';
+import CityPage from '@/components/CityPage.astro';
+export async function getStaticPaths() {
+  const cities = await getCollection('cities');
+  return cities.map((city) => ({ params: { city: `${city.id}-fl` }, props: { city } }));
+}
+const { city } = Astro.props;
+---
+<CityPage lang="en" city={city} />

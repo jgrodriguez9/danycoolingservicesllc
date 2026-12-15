@@ -1,0 +1,46 @@
+---
+import Icon from './Icon.astro';
+import SocialProof from './SocialProof.astro';
+import { useT, routes, type Lang } from '@/i18n/ui';
+import { site, phoneFor, waLink, waGreeting } from '@/lib/site';
+interface Props { lang: Lang; title?: string; text?: string }
+const { lang } = Astro.props;
+const t = useT(lang);
+const title = Astro.props.title ?? t('hero.title');
+const text = Astro.props.text ?? t('hero.text');
+const phone = phoneFor(lang);
+const trust = [
+  { icon: 'chat', label: t('trust.bilingual') },
+  { icon: 'doc', label: t('trust.price') },
+  { icon: 'pin', label: t('trust.homes') },
+];
+---
+<section class="relative isolate overflow-hidden bg-night text-white">
+  <picture>
+    <source media="(max-width: 640px)" srcset="/hero-sm.webp" />
+    <img src="/hero.webp" alt="" width="1344" height="752" fetchpriority="high" decoding="async" class="absolute inset-0 -z-20 size-full object-cover object-[75%_center]" />
+  </picture>
+  <div class="absolute inset-0 -z-10 bg-gradient-to-r from-night via-night/85 to-night/20 max-sm:bg-gradient-to-b max-sm:from-night/95 max-sm:via-night/85 max-sm:to-night/70"></div>
+  <div class="container-x pb-24 pt-14 sm:pb-32 sm:pt-20 lg:pb-36 lg:pt-28">
+    <div class="max-w-2xl">
+      <h1 class="text-4xl leading-[1.05] !text-white sm:text-5xl lg:text-6xl">{title}</h1>
+      <p class="mt-5 max-w-xl text-lg text-white/85">{text}</p>
+      <div class="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
+        <a class="btn btn-call" href={`tel:${phone.tel}`} data-track="call"><Icon name="phone" /> {t('cta.call')} · {phone.display}</a>
+        <a class="btn btn-wa" href={waLink(lang, waGreeting(lang))} target="_blank" rel="noopener" data-track="whatsapp"><Icon name="chat" /> {t('cta.whatsapp')}</a>
+        <a class="btn border-2 border-white/70 text-white hover:bg-white hover:text-brand" href={`${routes[lang].home}#cotizacion`} data-track="quote">{t('cta.quote')}</a>
+      </div>
+      <SocialProof lang={lang} class="mt-8" />
+    </div>
+  </div>
+</section>
+<div class="container-x relative z-10 -mt-12 sm:-mt-14">
+  <ul class="grid grid-cols-1 gap-px overflow-hidden rounded-2xl bg-line shadow-xl shadow-night/10 ring-1 ring-line sm:grid-cols-3">
+    {trust.map((item) => (
+      <li class="flex items-center gap-3 bg-white px-4 py-5 sm:px-6">
+        <span class="inline-flex size-10 shrink-0 items-center justify-center rounded-full bg-sky text-brand"><Icon name={item.icon} /></span>
+        <span class="font-display text-sm font-bold leading-tight text-night">{item.label}</span>
+      </li>
+    ))}
+  </ul>
+</div>

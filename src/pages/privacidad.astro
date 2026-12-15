@@ -1,0 +1,16 @@
+---
+import SimplePage from '@/components/SimplePage.astro';
+import { routes } from '@/i18n/ui';
+import { site } from '@/lib/site';
+---
+<SimplePage lang="es" title="Aviso de privacidad" alternates={{ es: routes.es.privacy, en: routes.en.privacy }}>
+  <p>En {site.name} respetamos tu privacidad. Este aviso explica qué datos recibimos y para qué los usamos.</p>
+  <h2>Qué datos recibimos</h2>
+  <p>Cuando nos llamas, nos escribes por WhatsApp o llenas el formulario de cotización, recibimos los datos que tú nos das: tu nombre, tu teléfono, tu ciudad y lo que nos cuentas sobre tu equipo.</p>
+  <h2>Para qué los usamos</h2>
+  <p>Solo para contestarte, darte una cotización, agendar tu visita y darte seguimiento. No vendemos ni compartimos tus datos con otras empresas.</p>
+  <h2>Medición del sitio</h2>
+  <p>Podemos usar herramientas de medición para saber cuántas personas visitan el sitio y qué botones usan. Esa información no nos dice quién eres.</p>
+  <h2>Contacto</h2>
+  <p>Si quieres que borremos tus datos o tienes alguna duda, llámanos al {site.phones.es.display}.</p>
+</SimplePage>

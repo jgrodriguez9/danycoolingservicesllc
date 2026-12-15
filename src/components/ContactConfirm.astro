@@ -1,0 +1,108 @@
+---
+// Aviso antes de llamar o escribir: cada número atiende en un solo idioma.
+// Sale en todos los enlaces de teléfono y WhatsApp del sitio y en el formulario.
+// Ofrece pasar al número del otro idioma: si era WhatsApp abre el WhatsApp del
+// otro número, y si era llamada, llama al otro número.
+import { useT, type Lang } from '@/i18n/ui';
+import { site, waGreeting } from '@/lib/site';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = useT(lang);
+const digits = (s: string) => s.replace(/\D/g, '');
+const data = {
+  numbers: {
+    es: [digits(site.phones.es.tel), digits(site.whatsapp.es)],
+    en: [digits(site.phones.en.tel), digits(site.whatsapp.en)],
+  },
+  tel: { es: site.phones.es.tel, en: site.phones.en.tel },
+  wa: site.whatsapp,
+  greeting: { es: waGreeting('es'), en: waGreeting('en') },
+  msg: { es: t('confirm.es'), en: t('confirm.en') },
+  waIn: { es: t('confirm.waIn.es'), en: t('confirm.waIn.en') },
+  callAlt: { es: t('confirm.altEs'), en: t('confirm.altEn') },
+  display: { es: site.phones.es.display, en: site.phones.en.display },
+};
+---
+<dialog id="contact-confirm" data-config={JSON.stringify(data)} aria-labelledby="cc-title" class="m-auto w-[min(92vw,26rem)] rounded-2xl bg-white p-6 text-ink shadow-2xl backdrop:bg-night/70 sm:p-7">
+  <h2 id="cc-title" class="text-xl">{t('confirm.title')}</h2>
+  <p class="mt-3 text-base" data-cc-msg></p>
+  <!-- Llamada: el otro número como enlace, y Cancelar / Continuar lado a lado -->
+  <p class="mt-2 text-sm text-muted" data-cc-call-alt><span data-cc-call-text></span> <a class="font-display font-bold text-brand underline" data-cc-call-link data-track="call"></a></p>
+  <!-- WhatsApp: Continuar, escribir en el otro idioma, y Cancelar -->
+  <div class="mt-6 flex flex-col gap-3" data-cc-wa-actions>
+    <button type="button" class="btn btn-call w-full" data-cc-ok>{t('confirm.ok')}</button>
+    <button type="button" class="btn btn-outline w-full" data-cc-alt></button>
+    <button type="button" class="mx-auto py-1 font-display text-sm font-bold text-muted underline hover:text-ink" data-cc-cancel>{t('confirm.cancel')}</button>
+  </div>
+  <div class="mt-6 flex flex-col gap-3 sm:flex-row-reverse" data-cc-call-actions>
+    <button type="button" class="btn btn-call flex-1" data-cc-ok>{t('confirm.ok')}</button>
+    <button type="button" class="btn btn-outline flex-1" data-cc-cancel>{t('confirm.cancel')}</button>
+  </div>
+</dialog>
+<script>
+  type L = 'es' | 'en';
+  const dlg = document.getElementById('contact-confirm') as HTMLDialogElement | null;
+  if (dlg) {
+    const cfg = JSON.parse(dlg.dataset.config!);
+    const msg = dlg.querySelector<HTMLElement>('[data-cc-msg]')!;
+    const altBtn = dlg.querySelector<HTMLButtonElement>('[data-cc-alt]')!;
+    const callText = dlg.querySelector<HTMLElement>('[data-cc-call-text]')!;
+    const callLink = dlg.querySelector<HTMLAnchorElement>('[data-cc-call-link]')!;
+    const show = (sel: string, on: boolean) => dlg.querySelectorAll<HTMLElement>(sel).forEach((el) => (el.hidden = !on));
+    let proceed: (() => void) | null = null;
+    let alternative: (() => void) | null = null;
+
+    const isWa = (href: string) => href.includes('wa.me/');
+    /** Idioma en que atiende el número de un enlace tel: o wa.me. */
+    const langOf = (href: string): L | null => {
+      const n = href.replace(/\?.*$/, '').replace(/\D/g, '');
+      if (cfg.numbers.es.includes(n)) return 'es';
+      if (cfg.numbers.en.includes(n)) return 'en';
+      return null;
+    };
+    const openUrl = (url: string, newTab: boolean) => {
+      if (newTab) window.open(url, '_blank', 'noopener');
+      else location.href = url;
+    };
+    /** Mismo contacto, pero con el número del otro idioma. */
+    const altUrl = (href: string, from: L, to: L) => {
+      if (!isWa(href)) return `tel:${cfg.tel[to]}`;
+      const text = new URL(href).searchParams.get('text');
+      // El saludo de siempre se cambia al otro idioma; un mensaje del formulario se manda tal cual.
+      const out = text === cfg.greeting[from] ? cfg.greeting[to] : text;
+      return `https://wa.me/${cfg.wa[to]}${out ? `?text=${encodeURIComponent(out)}` : ''}`;
+    };
+    const ask = (href: string, go: () => void, newTab: boolean) => {
+      const l = langOf(href);
+      if (!l) return go();
+      const other: L = l === 'es' ? 'en' : 'es';
+      msg.textContent = cfg.msg[l];
+      const wa = isWa(href);
+      show('[data-cc-wa-actions]', wa);
+      show('[data-cc-call-alt], [data-cc-call-actions]', !wa);
+      altBtn.textContent = cfg.waIn[other];
+      callText.textContent = cfg.callAlt[other];
+      callLink.textContent = cfg.display[other];
+      callLink.href = `tel:${cfg.tel[other]}`;
+      proceed = go;
+      alternative = () => openUrl(altUrl(href, l, other), isWa(href) || newTab);
+      dlg.showModal();
+    };
+    (window as any).confirmContact = (href: string, go: () => void) => ask(href, go, true);
+
+    document.addEventListener('click', (e) => {
+      const a = (e.target as HTMLElement).closest<HTMLAnchorElement>('a[href^="tel:"], a[href*="wa.me/"]');
+      if (!a || dlg.contains(a) || !langOf(a.href)) return;
+      e.preventDefault();
+      const newTab = a.target === '_blank';
+      ask(a.href, () => openUrl(a.href, newTab), newTab);
+    });
+    const close = () => { dlg.close(); proceed = null; alternative = null; };
+    dlg.querySelectorAll('[data-cc-ok]').forEach((b) => b.addEventListener('click', () => { const go = proceed; close(); go?.(); }));
+    altBtn.addEventListener('click', () => { const go = alternative; close(); go?.(); });
+    dlg.querySelectorAll('[data-cc-cancel]').forEach((b) => b.addEventListener('click', close));
+    callLink.addEventListener('click', () => dlg.close());
+    // Toque fuera del cuadro: cerrar.
+    dlg.addEventListener('click', (e) => { if (e.target === dlg) close(); });
+  }
+</script>

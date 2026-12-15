@@ -1,0 +1,17 @@
+[
+  { "id": "areas", "order": 1,
+    "q": { "es": "¿En qué zonas trabajan?", "en": "What areas do you serve?" },
+    "a": { "es": "Todo Tampa y sus alrededores: Seffner, Brandon, Valrico, Riverview, Dover y Plant City. Al norte llegamos hasta Spring Hill y al este hasta Lakeland. Si no ves tu ciudad, escríbenos y te decimos si llegamos.", "en": "All of Tampa and nearby areas: Seffner, Brandon, Valrico, Riverview, Dover and Plant City. North as far as Spring Hill and east as far as Lakeland. If you don't see your city, message us and we'll let you know." } },
+  { "id": "language", "order": 2,
+    "q": { "es": "¿Atienden en español?", "en": "Do you speak English?" },
+    "a": { "es": "Sí. Te atendemos en español de principio a fin, y también en inglés.", "en": "Yes. We have a dedicated English line, and we also serve customers in Spanish." } },
+  { "id": "price", "order": 3,
+    "q": { "es": "¿Cuánto cuesta la reparación?", "en": "How much does a repair cost?" },
+    "a": { "es": "Depende de la falla. Primero revisamos el equipo y te decimos el precio antes de hacer cualquier trabajo. Tú decides si seguimos.", "en": "It depends on the problem. We check the system first and tell you the price before doing any work. You decide whether we go ahead." } },
+  { "id": "photos", "order": 4,
+    "q": { "es": "¿Puedo mandar fotos de mi equipo?", "en": "Can I send photos of my unit?" },
+    "a": { "es": "Sí, y nos ayuda mucho. Mándanos por WhatsApp una foto del equipo y de la etiqueta, y cuéntanos qué le pasa.", "en": "Yes, and it helps a lot. Send us a WhatsApp photo of the unit and its label, and tell us what's happening." } },
+  { "id": "residential", "order": 5,
+    "q": { "es": "¿Qué tipo de trabajos hacen?", "en": "What kind of jobs do you take?" },
+    "a": { "es": "Nos dedicamos al servicio residencial: casas, apartamentos y condominios. No hacemos trabajos comerciales.", "en": "We focus on residential service: houses, apartments and condos. We don't take commercial jobs." } }
+]

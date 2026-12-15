@@ -1,0 +1,45 @@
+---
+import { getCollection } from 'astro:content';
+import { useT, routes, serviceUrl, cityUrl, type Lang } from '@/i18n/ui';
+import { site } from '@/lib/site';
+import SocialLinks from './SocialLinks.astro';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = useT(lang);
+const services = (await getCollection('services')).sort((a, b) => a.data.order - b.data.order);
+const cities = (await getCollection('cities')).sort((a, b) => a.data.order - b.data.order);
+---
+<footer class="bg-night pb-24 pt-14 text-white/80 sm:pb-14">
+  <div class="container-x grid gap-10 sm:grid-cols-2 lg:grid-cols-4">
+    <div>
+      <img src="/logo-white.svg" alt={site.name} width="96" height="96" class="mb-4 size-24" loading="lazy" />
+      <p class="text-sm">{t('footer.tag')}</p>
+    </div>
+    <div>
+      <h2 class="mb-3 font-display text-sm font-bold uppercase tracking-widest text-white">{t('nav.services')}</h2>
+      <ul class="space-y-2 text-sm">
+        {services.map((s) => <li><a class="hover:text-white" href={serviceUrl(lang, s.data.slug[lang])}>{s.data.name[lang]}</a></li>)}
+      </ul>
+    </div>
+    <div>
+      <h2 class="mb-3 font-display text-sm font-bold uppercase tracking-widest text-white">{t('nav.area')}</h2>
+      <ul class="space-y-2 text-sm">
+        {cities.map((c) => <li><a class="hover:text-white" href={cityUrl(lang, c.id)}>{c.data.name}, FL</a></li>)}
+      </ul>
+    </div>
+    <div>
+      <h2 class="mb-3 font-display text-sm font-bold uppercase tracking-widest text-white">{t('footer.contact')}</h2>
+      <ul class="space-y-2 text-sm">
+        <li><a class="hover:text-white" href={`tel:${site.phones.es.tel}`} data-track="call">{site.phones.es.display} · {t('footer.spanish')}</a></li>
+        <li><a class="hover:text-white" href={`tel:${site.phones.en.tel}`} data-track="call">{site.phones.en.display} · {t('footer.english')}</a></li>
+        {site.email && <li><a class="hover:text-white" href={`mailto:${site.email}`}>{site.email}</a></li>}
+      </ul>
+      <h2 class="mb-3 mt-6 font-display text-sm font-bold uppercase tracking-widest text-white">{t('footer.follow')}</h2>
+      <SocialLinks lang={lang} />
+    </div>
+  </div>
+  <div class="container-x mt-10 flex flex-col gap-2 border-t border-white/15 pt-6 text-xs sm:flex-row sm:justify-between">
+    <p>© {new Date().getFullYear()} {site.name}. {t('footer.rights')}{site.license && ` · ${t('footer.license')}: ${site.license}`}</p>
+    <p class="flex gap-4"><a class="hover:text-white" href={routes[lang].blog}>{t('nav.blog')}</a><a class="hover:text-white" href={routes[lang].privacy}>{t('footer.privacy')}</a></p>
+  </div>
+</footer>

@@ -1,0 +1,11 @@
+---
+import SimplePage from '@/components/SimplePage.astro';
+import { useT, routes } from '@/i18n/ui';
+const t = useT('es');
+const en = useT('en');
+---
+<SimplePage lang="es" title={t('notfound.title')} alternates={{ es: routes.es.home, en: routes.en.home }} noindex>
+  <p>{t('notfound.text')}</p>
+  <p lang="en">{en('notfound.title')}. {en('notfound.text')}</p>
+  <p><a class="btn btn-call" href="/">{t('notfound.home')}</a> <a class="btn btn-outline" href="/en/">{en('notfound.home')}</a></p>
+</SimplePage>

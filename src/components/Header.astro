@@ -1,0 +1,106 @@
+---
+import { getCollection } from 'astro:content';
+import Icon from './Icon.astro';
+import SocialLinks from './SocialLinks.astro';
+import { useT, routes, type Lang } from '@/i18n/ui';
+import { site, phoneFor } from '@/lib/site';
+interface Props { lang: Lang; altUrl: string }
+const { lang, altUrl } = Astro.props;
+const t = useT(lang);
+const home = routes[lang].home;
+const cities = (await getCollection('cities')).sort((a, b) => a.data.order - b.data.order);
+// Pasos de la animación: cada ciudad se queda quieta y luego sube una línea (1rem).
+const n = cities.length;
+const tickerKeyframes = `@keyframes area-ticker {${Array.from({ length: n }, (_, i) => {
+  const hold = ((i + 0.85) / n) * 100;
+  const next = ((i + 1) / n) * 100;
+  return `${hold.toFixed(2)}%{transform:translateY(-${i}rem)}${next.toFixed(2)}%{transform:translateY(-${i + 1}rem)}`;
+}).join('')}}`;
+const phone = phoneFor(lang);
+const nav = [
+  { href: `${home}#servicios`, label: t('nav.services') },
+  { href: `${home}#opiniones`, label: t('nav.reviews') },
+  { href: `${home}#zona`, label: t('nav.area') },
+  { href: routes[lang].blog, label: t('nav.blog') },
+];
+---
+<div class="hidden bg-night text-white/85 md:block">
+  <div class="container-x flex h-10 items-center justify-between text-xs">
+    <p class="flex items-center gap-2">
+      <Icon name="pin" class="size-3.5 text-sun" /> {t('area.near')} ·
+      <!-- Ciudades que van subiendo una por una. Con "reducir movimiento" se queda fijo el rango. -->
+      <span class="area-ticker relative inline-block h-4 min-w-[5.5rem] overflow-hidden font-semibold text-white motion-reduce:hidden" aria-hidden="true">
+        <span class="area-ticker-list flex flex-col" style={`--n:${cities.length}`}>
+          {[...cities, cities[0]].map((c) => <span class="block h-4 leading-4">{c.data.name}</span>)}
+        </span>
+      </span>
+      <span class="sr-only">{t('area.range')}</span>
+      <span class="hidden font-semibold text-white motion-reduce:inline" aria-hidden="true">{t('area.span')}</span>
+    </p>
+    <div class="flex items-center gap-5">
+      <a class="hover:text-white" href={`tel:${site.phones.es.tel}`} data-track="call">Español {site.phones.es.display}</a>
+      <a class="hover:text-white" href={`tel:${site.phones.en.tel}`} data-track="call">English {site.phones.en.display}</a>
+      <SocialLinks class="[&_a]:size-7 [&_a]:bg-transparent" size="size-3.5" whatsapp={false} />
+    </div>
+  </div>
+</div>
+<header class="sticky top-0 z-40 border-b border-line/70 bg-white/90 backdrop-blur-md">
+  <div class="container-x flex h-16 items-center justify-between gap-3">
+    <a href={home} class="flex min-w-0 items-center gap-2.5">
+      <img src="/logo-icon.svg" alt="" width="44" height="44" class="size-11 shrink-0" />
+      <span class="truncate font-display text-base font-extrabold leading-tight text-brand sm:text-lg">
+        <span class="text-sun">Dany</span> Cooling Services
+      </span>
+    </a>
+    <nav class="hidden items-center gap-7 lg:flex" aria-label={lang === 'es' ? 'Principal' : 'Main'}>
+      {nav.map((n) => <a href={n.href} class="font-display text-sm font-semibold text-ink transition hover:text-brand">{n.label}</a>)}
+    </nav>
+    <div class="flex shrink-0 items-center gap-2">
+      <a href={altUrl} hreflang={lang === 'es' ? 'en' : 'es'} class="rounded-full border border-line px-3 py-2 font-display text-xs font-bold text-brand hover:bg-sky" data-lang-switch={lang === 'es' ? 'en' : 'es'} data-track="lang">
+        {lang === 'es' ? 'EN' : 'ES'}<span class="sr-only"> · {t('lang.switch')}</span>
+      </a>
+      <a href={`${home}#cotizacion`} class="btn btn-outline hidden !min-h-10 !border !px-4 !py-2 text-sm xl:inline-flex" data-track="quote">{t('cta.quote')}</a>
+      <a href={`tel:${phone.tel}`} class="btn btn-call hidden !min-h-10 !px-4 !py-2 text-sm sm:inline-flex" data-track="call">
+        <Icon name="phone" class="size-4" /> {phone.display}
+      </a>
+      <button type="button" class="inline-flex size-10 items-center justify-center rounded-full border border-line text-brand hover:bg-sky lg:hidden" aria-controls="menu-movil" aria-expanded="false" aria-label={lang === 'es' ? 'Abrir menú' : 'Open menu'} data-menu-toggle>
+        <svg class="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path data-menu-open d="M4 7h16M4 12h16M4 17h16" /><path data-menu-close class="hidden" d="M6 6l12 12M18 6L6 18" /></svg>
+      </button>
+    </div>
+  </div>
+  <!-- Menú en celular y tablet -->
+  <div id="menu-movil" class="hidden border-t border-line bg-white lg:hidden" data-menu>
+    <nav class="container-x flex flex-col py-3" aria-label={lang === 'es' ? 'Menú' : 'Menu'}>
+      {nav.map((n) => <a href={n.href} class="border-b border-line/70 py-3.5 font-display text-base font-bold text-night hover:text-brand" data-menu-link>{n.label}</a>)}
+      <a href={`${home}#cotizacion`} class="py-3.5 font-display text-base font-bold text-night hover:text-brand" data-menu-link data-track="quote">{t('cta.quote')}</a>
+    </nav>
+    <div class="container-x space-y-3 pb-5">
+      <a class="btn btn-call w-full" href={`tel:${site.phones.es.tel}`} data-track="call"><Icon name="phone" class="size-4" /> Español · {site.phones.es.display}</a>
+      <a class="btn btn-outline w-full" href={`tel:${site.phones.en.tel}`} data-track="call"><Icon name="phone" class="size-4" /> English · {site.phones.en.display}</a>
+      <SocialLinks lang={lang} class="justify-center pt-1 [&_a]:bg-brand [&_a]:text-white" size="size-4" />
+    </div>
+  </div>
+</header>
+<script>
+  const btn = document.querySelector<HTMLButtonElement>('[data-menu-toggle]');
+  const panel = document.querySelector<HTMLElement>('[data-menu]');
+  if (btn && panel) {
+    const set = (open: boolean) => {
+      panel.classList.toggle('hidden', !open);
+      btn.setAttribute('aria-expanded', String(open));
+      btn.querySelector('[data-menu-open]')!.classList.toggle('hidden', open);
+      btn.querySelector('[data-menu-close]')!.classList.toggle('hidden', !open);
+    };
+    btn.addEventListener('click', () => set(panel.classList.contains('hidden')));
+    panel.querySelectorAll('a').forEach((a) => a.addEventListener('click', () => set(false)));
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape') set(false); });
+  }
+</script>
+
+<Fragment set:html={`<style>${tickerKeyframes}</style>`} />
+<style>
+  /* Cada ciudad se queda ~2.2 s y sube en 0.4 s. --n = número de ciudades. */
+  .area-ticker-list { animation: area-ticker calc(var(--n) * 2.6s) cubic-bezier(.6,0,.3,1) infinite; }
+  .area-ticker:hover .area-ticker-list { animation-play-state: paused; }
+  @media (prefers-reduced-motion: reduce) { .area-ticker-list { animation: none; } }
+</style>

@@ -1,0 +1,27 @@
+---
+import Layout from '@/layouts/Layout.astro';
+import PostCard from './PostCard.astro';
+import CtaBand from './CtaBand.astro';
+import { useT, routes, type Lang } from '@/i18n/ui';
+import { getPosts } from '@/lib/blog';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = useT(lang);
+const posts = await getPosts(lang);
+const title = lang === 'es' ? 'Blog: consejos para tu aire acondicionado en Tampa | Dany Cooling Services' : 'Blog: AC tips for Tampa homes | Dany Cooling Services';
+---
+<Layout lang={lang} title={title} description={t('blog.text')} alternates={{ es: routes.es.blog, en: routes.en.blog }}>
+  <section class="bg-night py-14 text-white sm:py-20">
+    <div class="container-x">
+      <p class="eyebrow !text-amber-400">{t('blog.eyebrow')}</p>
+      <h1 class="text-4xl !text-white sm:text-5xl">{t('blog.title')}</h1>
+      <p class="mt-4 max-w-xl text-lg text-white/80">{t('blog.text')}</p>
+    </div>
+  </section>
+  <section class="section">
+    <div class="container-x grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+      {posts.map((post) => <PostCard lang={lang} post={post} />)}
+    </div>
+  </section>
+  <CtaBand lang={lang} />
+</Layout>

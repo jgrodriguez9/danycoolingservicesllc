@@ -1,0 +1,60 @@
+---
+import { getCollection, type CollectionEntry } from 'astro:content';
+import Layout from '@/layouts/Layout.astro';
+import CtaButtons from './CtaButtons.astro';
+import Icon from './Icon.astro';
+import QuoteForm from './QuoteForm.astro';
+import Reviews from './Reviews.astro';
+import CtaBand from './CtaBand.astro';
+import { useT, routes, serviceUrl, cityUrl, type Lang } from '@/i18n/ui';
+import { site } from '@/lib/site';
+interface Props { lang: Lang; service: CollectionEntry<'services'> }
+const { lang, service } = Astro.props;
+const s = service.data;
+const t = useT(lang);
+const cities = (await getCollection('cities')).sort((a, b) => a.data.order - b.data.order);
+const cityNames = cities.map((c) => c.data.name).join(', ');
+const title = lang === 'es' ? `${s.name.es} en Tampa, FL | ${site.shortName}` : `${s.name.en} in Tampa, FL | ${site.shortName}`;
+const description = `${s.short[lang]} ${cityNames}.`;
+const ld = {
+  '@context': 'https://schema.org', '@type': 'Service', name: s.name[lang], description: s.intro[lang],
+  provider: { '@id': `${site.url}/#business` },
+  areaServed: cities.map((c) => `${c.data.name}, FL`),
+};
+---
+<Layout lang={lang} title={title} description={description} alternates={{ es: serviceUrl('es', s.slug.es), en: serviceUrl('en', s.slug.en) }}>
+  <script slot="head" type="application/ld+json" set:html={JSON.stringify(ld)} />
+  <section class="bg-gradient-to-b from-sky to-white">
+    <div class="container-x py-12 sm:py-16">
+      <a href={`${routes[lang].home}#servicios`} class="font-display text-sm font-bold text-brand hover:underline">← {t('service.back')}</a>
+      <h1 class="mt-4 max-w-3xl text-4xl leading-tight sm:text-5xl">{s.name[lang]}</h1>
+      <p class="mt-5 max-w-2xl text-lg text-muted">{s.intro[lang]}</p>
+      <div class="mt-7"><CtaButtons lang={lang} /></div>
+    </div>
+  </section>
+  <section class="section">
+    <div class="container-x grid gap-8 md:grid-cols-2">
+      <div class="card">
+        <h2 class="text-2xl">{s.signsTitle[lang]}</h2>
+        <ul class="mt-5 space-y-3">
+          {s.signs[lang].map((x) => <li class="flex gap-3"><Icon name="check" class="mt-1 size-4 shrink-0 text-sun" /> {x}</li>)}
+        </ul>
+      </div>
+      <div class="card">
+        <h2 class="text-2xl">{t('service.whyTitle')}</h2>
+        <ul class="mt-5 space-y-3">
+          {s.points[lang].map((x) => <li class="flex gap-3"><Icon name="check" class="mt-1 size-4 shrink-0 text-whatsapp" /> {x}</li>)}
+        </ul>
+      </div>
+    </div>
+    <div class="container-x mt-10">
+      <h2 class="text-xl">{t('service.areas')}</h2>
+      <ul class="mt-4 flex flex-wrap gap-3">
+        {cities.map((c) => <li><a href={cityUrl(lang, c.id)} class="rounded-full border border-line px-4 py-2 font-display text-sm font-bold text-brand hover:bg-sky">{c.data.name}</a></li>)}
+      </ul>
+    </div>
+  </section>
+  <Reviews lang={lang} />
+  <QuoteForm lang={lang} service={service.id} />
+  <CtaBand lang={lang} />
+</Layout>

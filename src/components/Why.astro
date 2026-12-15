@@ -1,0 +1,35 @@
+---
+import Icon from './Icon.astro';
+import { useT, type Lang, type UIKey } from '@/i18n/ui';
+import { site } from '@/lib/site';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = useT(lang);
+const icons = ['chat', 'phone', 'doc', 'maintenance'];
+const items = [1, 2, 3, 4].map((n, i) => ({ icon: icons[i], title: t(`why.${n}.title` as UIKey), text: t(`why.${n}.text` as UIKey) }));
+---
+<section class="section">
+  <div class="container-x grid items-center gap-12 lg:grid-cols-[0.9fr_1.1fr]">
+    <div class="relative mx-auto w-full max-w-md">
+      <div class="absolute -inset-4 -z-10 rounded-[2.5rem] bg-gradient-to-br from-brand to-night"></div>
+      <div class="rounded-[2rem] bg-white p-8 text-center shadow-xl">
+        <img src="/logo.svg" alt={site.name} width="260" height="260" class="mx-auto w-56" loading="lazy" />
+        <p class="mt-5 text-2xl tracking-tight text-amber-500" aria-hidden="true">★★★★★</p>
+        <p class="mt-1 font-display text-lg font-extrabold text-night">{site.google.rating.toFixed(1)} · {site.google.reviewCount} {t('hero.reviews')}</p>
+      </div>
+    </div>
+    <div>
+      <p class="eyebrow">{t('why.eyebrow')}</p>
+      <h2 class="text-3xl sm:text-4xl">{t('why.title')}</h2>
+      <ul class="mt-8 grid gap-6 sm:grid-cols-2">
+        {items.map((item) => (
+          <li>
+            <span class="mb-3 inline-flex size-11 items-center justify-center rounded-xl bg-sun/10 text-sun"><Icon name={item.icon} /></span>
+            <h3 class="text-lg">{item.title}</h3>
+            <p class="mt-1.5 text-sm text-muted">{item.text}</p>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </div>
+</section>

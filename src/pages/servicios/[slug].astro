@@ -1,0 +1,10 @@
+---
+import { getCollection } from 'astro:content';
+import ServicePage from '@/components/ServicePage.astro';
+export async function getStaticPaths() {
+  const services = await getCollection('services');
+  return services.map((service) => ({ params: { slug: service.data.slug.es }, props: { service } }));
+}
+const { service } = Astro.props;
+---
+<ServicePage lang="es" service={service} />

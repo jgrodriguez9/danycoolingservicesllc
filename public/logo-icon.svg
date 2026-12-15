@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 976 976" role="img" aria-label="Dany Cooling Services LLC">
+<circle cx="488" cy="488" r="473" fill="#FFFFFF"/>
+<circle cx="488" cy="488" r="454" fill="none" stroke="#1F4492" stroke-width="38"/>
+<g transform="translate(488 500) scale(1.08) translate(-500 -440)"><defs><clipPath id="sunclip"><polygon points="156,664 864,-92 -300,-300"/></clipPath></defs>
+<g stroke-linecap="round" stroke-linejoin="round" fill="none">
+<circle cx="480" cy="312" r="128" fill="#C13020" clip-path="url(#sunclip)"/>
+<g stroke="#C13020" stroke-width="24"><path d="M396,408 L628,160"/><path d="M488,100 V162"/><path d="M345,158 L390,203"/><path d="M278,268 L336,284"/><path d="M292,412 L348,386"/></g>
+<g stroke="#2B66AA" stroke-width="24"><path d="M348,522 L682,200"/><path d="M512,364 V566"/><path d="M512,516 L462,548 M512,516 L562,548"/><path d="M512,364 L700,462"/><path d="M634,426 L622,502 M634,426 L708,428"/><path d="M512,364 L750,346"/><path d="M660,352 L716,296 M660,352 L716,406"/><path d="M626,254 L712,240"/><path d="M416,458 V520"/><path d="M750,346 C766,450 742,545 660,600"/></g>
+<g stroke="#2B66AA" stroke-width="20"><path d="M262,640 C340,588 420,592 500,612 S650,640 742,556"/><path d="M258,712 C340,656 430,667 510,682 S664,690 748,604"/><path d="M322,776 C390,734 452,742 530,742 S692,722 748,652"/></g>
+</g>
+</g>
+</svg>

@@ -1,0 +1,22 @@
+---
+import { useT, type Lang, type UIKey } from '@/i18n/ui';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = useT(lang);
+const steps = [1, 2, 3].map((n) => ({ n, title: t(`steps.${n}.title` as UIKey), text: t(`steps.${n}.text` as UIKey) }));
+---
+<section class="section bg-sky">
+  <div class="container-x">
+    <p class="eyebrow">{t('steps.eyebrow')}</p>
+    <h2 class="text-3xl sm:text-4xl">{t('steps.title')}</h2>
+    <ol class="mt-9 grid gap-5 md:grid-cols-3">
+      {steps.map((s) => (
+        <li class="card">
+          <span class="mb-4 inline-flex size-10 items-center justify-center rounded-full bg-brand font-display text-lg font-extrabold text-white">{s.n}</span>
+          <h3 class="text-lg">{s.title}</h3>
+          <p class="mt-2 text-sm text-muted">{s.text}</p>
+        </li>
+      ))}
+    </ol>
+  </div>
+</section>

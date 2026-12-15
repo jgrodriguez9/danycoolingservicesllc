@@ -1,0 +1,11 @@
+[
+  {"id": "tampa", "order": 1, "name": "Tampa", "note": {"es": "Atendemos casas y apartamentos en Tampa y sus vecindarios.", "en": "We serve houses and apartments across Tampa and its neighborhoods."}},
+  {"id": "seffner", "order": 2, "name": "Seffner", "note": {"es": "Seffner es nuestra casa: aquí está registrada nuestra empresa.", "en": "Seffner is home: our company is registered right here."}},
+  {"id": "brandon", "order": 3, "name": "Brandon", "note": {"es": "Llegamos a Brandon para reparaciones, instalaciones y mantenimiento.", "en": "We come to Brandon for repairs, installations and maintenance."}},
+  {"id": "valrico", "order": 4, "name": "Valrico", "note": {"es": "Servicio de aire acondicionado a domicilio en Valrico.", "en": "On-site air conditioning service in Valrico."}},
+  {"id": "riverview", "order": 5, "name": "Riverview", "note": {"es": "Atendemos a las familias de Riverview.", "en": "We serve families in Riverview."}},
+  {"id": "dover", "order": 6, "name": "Dover", "note": {"es": "Llegamos a Dover y a las comunidades cercanas para reparación, instalación y mantenimiento.", "en": "We come to Dover and nearby communities for repairs, installations and maintenance."}},
+  {"id": "plant-city", "order": 7, "name": "Plant City", "note": {"es": "Atendemos casas en Plant City, de camino hacia Lakeland.", "en": "We serve homes in Plant City, on the way to Lakeland."}},
+  {"id": "lakeland", "order": 8, "name": "Lakeland", "note": {"es": "Llegamos hasta Lakeland, el límite este de nuestra zona de servicio.", "en": "We go as far as Lakeland, the east edge of our service area."}},
+  {"id": "spring-hill", "order": 9, "name": "Spring Hill", "note": {"es": "Subimos hasta Spring Hill, el límite norte de nuestra zona de servicio.", "en": "We go north as far as Spring Hill, the north edge of our service area."}}
+]

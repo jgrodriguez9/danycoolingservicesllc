@@ -1,0 +1,26 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import Layout from '@/layouts/Layout.astro';
+import Hero from './Hero.astro';
+import Services from './Services.astro';
+import Reviews from './Reviews.astro';
+import QuoteForm from './QuoteForm.astro';
+import Faq from './Faq.astro';
+import CtaBand from './CtaBand.astro';
+import { useT, cityUrl, type Lang } from '@/i18n/ui';
+import { site } from '@/lib/site';
+interface Props { lang: Lang; city: CollectionEntry<'cities'> }
+const { lang, city } = Astro.props;
+const t = useT(lang);
+const name = city.data.name;
+const title = lang === 'es' ? `Aire acondicionado en ${name}, FL | ${site.shortName}` : `AC Repair in ${name}, FL | ${site.shortName}`;
+const description = `${t('city.text')} ${name}, FL. ${city.data.note[lang]}`;
+---
+<Layout lang={lang} title={title} description={description} alternates={{ es: cityUrl('es', city.id), en: cityUrl('en', city.id) }}>
+  <Hero lang={lang} title={`${t('city.title')} ${name}, FL`} text={`${t('city.text')} ${name}. ${city.data.note[lang]}`} />
+  <Services lang={lang} title={`${t('city.services')} ${name}`} />
+  <Reviews lang={lang} />
+  <QuoteForm lang={lang} city={city.id} />
+  <Faq lang={lang} />
+  <CtaBand lang={lang} />
+</Layout>

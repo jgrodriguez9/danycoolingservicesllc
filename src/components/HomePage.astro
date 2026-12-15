@@ -1,0 +1,38 @@
+---
+import Layout from '@/layouts/Layout.astro';
+import Hero from './Hero.astro';
+import Services from './Services.astro';
+import Steps from './Steps.astro';
+import Why from './Why.astro';
+import BlogPreview from './BlogPreview.astro';
+import Reviews from './Reviews.astro';
+import Area from './Area.astro';
+import QuoteForm from './QuoteForm.astro';
+import Faq from './Faq.astro';
+import CtaBand from './CtaBand.astro';
+import { routes, type Lang } from '@/i18n/ui';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const meta = {
+  es: {
+    title: 'Dany Cooling Services | Aire acondicionado en Tampa, en español',
+    description: 'Reparación, instalación y mantenimiento de aire acondicionado en Tampa y alrededores: Brandon, Seffner, Valrico, Riverview, Plant City, Lakeland y Spring Hill. Atención en español e inglés. Llama o escribe por WhatsApp.',
+  },
+  en: {
+    title: 'Dany Cooling Services | AC Repair in Tampa, FL',
+    description: 'Air conditioning repair, installation and maintenance in Tampa and nearby: Brandon, Seffner, Valrico, Riverview, Plant City, Lakeland and Spring Hill. English and Spanish service. Call or message us on WhatsApp.',
+  },
+}[lang];
+---
+<Layout lang={lang} title={meta.title} description={meta.description} alternates={{ es: routes.es.home, en: routes.en.home }}>
+  <Hero lang={lang} />
+  <Services lang={lang} />
+  <Why lang={lang} />
+  <Reviews lang={lang} />
+  <Steps lang={lang} />
+  <Area lang={lang} />
+  <QuoteForm lang={lang} />
+  <BlogPreview lang={lang} />
+  <Faq lang={lang} />
+  <CtaBand lang={lang} />
+</Layout>
