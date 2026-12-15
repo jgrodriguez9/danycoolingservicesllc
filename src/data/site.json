@@ -60,7 +60,7 @@
   "analytics": {
     "_nota": "Pega aquí el ID de Google Tag Manager (GTM-XXXX) o, si no usas GTM, el de GA4 (G-XXXX). Con uno basta.",
     "gtmId": "",
-    "ga4Id": ""
+    "ga4Id": "G-BN454WMJ3H"
   },
   "searchConsole": {
     "_nota": "Solo si verificas con etiqueta HTML. Con verificación por DNS déjalo vacío.",
