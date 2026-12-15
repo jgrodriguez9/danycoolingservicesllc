@@ -16,6 +16,7 @@ const cards = real.length > 0
   ? real.slice(0, 9).map((r) => ({ ...r, placeholder: false }))
   : [1, 2, 3, 4, 5, 6].map(() => ({ author: t('reviews.placeholderName'), rating: 5, text: t('reviews.placeholder'), lang, source: 'google' as const, placeholder: true }));
 ---
+{site.features.reviews && (
 <section id="opiniones" class="section bg-night text-white">
   <div class="container-x">
     <div class="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
@@ -56,6 +57,7 @@ const cards = real.length > 0
     </div>
   </div>
 </section>
+)}
 <script>
   // Carrusel de opiniones: flechas en tablet y escritorio, deslizar con el dedo en celular.
   document.querySelectorAll<HTMLElement>('[data-carousel]').forEach((root) => {

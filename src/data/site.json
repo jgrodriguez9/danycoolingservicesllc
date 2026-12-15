@@ -48,6 +48,8 @@
     "facebook": "https://www.facebook.com/p/Dany-Cooling-Services-LLC-61579264778735/"
   },
   "features": {
+    "_nota": "reviews: true muestra la sección de opiniones y el enlace del menú. Está apagada mientras se aprueba la API de reseñas de Google.",
+    "reviews": false,
     "maintenancePlan": false,
     "videos": false
   },
