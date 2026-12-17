@@ -8,6 +8,8 @@ import { site, waGreeting } from '@/lib/site';
 interface Props { lang: Lang }
 const { lang } = Astro.props;
 const t = useT(lang);
+// El enlace de llamada lleva un href real desde el HTML (rastreable). El script lo cambia según el número que se toque.
+const other: Lang = lang === 'es' ? 'en' : 'es';
 const digits = (s: string) => s.replace(/\D/g, '');
 const data = {
   numbers: {
@@ -27,7 +29,7 @@ const data = {
   <h2 id="cc-title" class="text-xl">{t('confirm.title')}</h2>
   <p class="mt-3 text-base" data-cc-msg></p>
   <!-- Llamada: el otro número como enlace, y Cancelar / Continuar lado a lado -->
-  <p class="mt-2 text-sm text-muted" data-cc-call-alt><span data-cc-call-text></span> <a class="font-display font-bold text-brand underline" data-cc-call-link></a></p>
+  <p class="mt-2 text-sm text-muted" data-cc-call-alt><span data-cc-call-text></span> <a class="font-display font-bold text-brand underline" href={`tel:${site.phones[other].tel}`} data-cc-call-link>{site.phones[other].display}</a></p>
   <!-- WhatsApp: Continuar, escribir en el otro idioma, y Cancelar -->
   <div class="mt-6 flex flex-col gap-3" data-cc-wa-actions>
     <button type="button" class="btn btn-call w-full" data-cc-ok>{t('confirm.ok')}</button>

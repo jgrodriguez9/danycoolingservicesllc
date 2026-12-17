@@ -131,3 +131,11 @@ test('el sitemap incluye las páginas nuevas con hreflang', () => {
   for (const u of ['/nosotros/', '/contacto/', '/en/about/', '/en/contact/']) assert.ok(sm.includes(`<loc>https://danycoolingservices.com${u}</loc>`), u);
   assert.match(sm, /hreflang="en" href="https:\/\/danycoolingservices\.com\/en\/about\/"/);
 });
+
+test('todos los enlaces <a> del HTML tienen href (rastreables)', () => {
+  for (const p of ['index.html', 'en/index.html', 'contacto/index.html']) {
+    const sinHref = (read(p).match(/<a\b[^>]*>/g) ?? []).filter((a) => !/\shref="[^"]+"/.test(a));
+    assert.deepEqual(sinHref, [], p);
+  }
+  assert.match(read('index.html'), /<a [^>]*href="tel:\+18135210110"[^>]*data-cc-call-link/);
+});
