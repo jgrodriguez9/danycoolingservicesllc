@@ -13,21 +13,27 @@ const { lang, service } = Astro.props;
 const s = service.data;
 const t = useT(lang);
 const cities = (await getCollection('cities')).sort((a, b) => a.data.order - b.data.order);
-const cityNames = cities.map((c) => c.data.name).join(', ');
 const title = lang === 'es' ? `${s.name.es} en Tampa, FL | ${site.shortName}` : `${s.name.en} in Tampa, FL | ${site.shortName}`;
-const description = `${s.short[lang]} ${cityNames}.`;
+const description = lang === 'es'
+  ? `${s.short.es} En Tampa, Brandon, Riverview, Clearwater y alrededores.`
+  : `${s.short.en} In Tampa, Brandon, Riverview, Clearwater and nearby.`;
+const h1 = lang === 'es' ? `${s.name.es} en Tampa` : `${s.name.en} in Tampa`;
+const breadcrumbs = [
+  { name: lang === 'es' ? 'Servicios' : 'Services', url: `${routes[lang].home}#servicios` },
+  { name: s.name[lang], url: serviceUrl(lang, s.slug[lang]) },
+];
 const ld = {
-  '@context': 'https://schema.org', '@type': 'Service', name: s.name[lang], description: s.intro[lang],
+  '@context': 'https://schema.org', '@type': 'Service', name: s.name[lang], serviceType: s.name[lang], description: s.intro[lang],
   provider: { '@id': `${site.url}/#business` },
   areaServed: cities.map((c) => `${c.data.name}, FL`),
 };
 ---
-<Layout lang={lang} title={title} description={description} alternates={{ es: serviceUrl('es', s.slug.es), en: serviceUrl('en', s.slug.en) }}>
+<Layout lang={lang} title={title} description={description} alternates={{ es: serviceUrl('es', s.slug.es), en: serviceUrl('en', s.slug.en) }} breadcrumbs={breadcrumbs}>
   <script slot="head" type="application/ld+json" set:html={JSON.stringify(ld)} />
   <section class="bg-gradient-to-b from-sky to-white" data-loc="service_hero">
     <div class="container-x py-12 sm:py-16">
       <a href={`${routes[lang].home}#servicios`} class="font-display text-sm font-bold text-brand hover:underline">← {t('service.back')}</a>
-      <h1 class="mt-4 max-w-3xl text-4xl leading-tight sm:text-5xl">{s.name[lang]}</h1>
+      <h1 class="mt-4 max-w-3xl text-4xl leading-tight sm:text-5xl">{h1}</h1>
       <p class="mt-5 max-w-2xl text-lg text-muted">{s.intro[lang]}</p>
       <div class="mt-7"><CtaButtons lang={lang} /></div>
     </div>

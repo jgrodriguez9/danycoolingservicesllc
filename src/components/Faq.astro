@@ -1,11 +1,22 @@
 ---
 import { getCollection } from 'astro:content';
 import { useT, type Lang } from '@/i18n/ui';
-interface Props { lang: Lang }
-const { lang } = Astro.props;
+interface Props {
+  lang: Lang;
+  /** Publica FAQPage. Solo en una página por idioma (el inicio), para no repetir el mismo marcado en todo el sitio. */
+  schema?: boolean;
+}
+const { lang, schema = false } = Astro.props;
 const t = useT(lang);
 const faqs = (await getCollection('faqs')).sort((a, b) => a.data.order - b.data.order);
+const ld = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  inLanguage: lang,
+  mainEntity: faqs.map((f) => ({ '@type': 'Question', name: f.data.q[lang], acceptedAnswer: { '@type': 'Answer', text: f.data.a[lang] } })),
+};
 ---
+{schema && <script type="application/ld+json" set:html={JSON.stringify(ld)} />}
 <section class="section bg-sky">
   <div class="container-x max-w-3xl">
     <p class="eyebrow">{t('faq.eyebrow')}</p>

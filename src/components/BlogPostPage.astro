@@ -17,15 +17,20 @@ const alternates = {
   es: lang === 'es' ? blogUrl('es', p.slug) : other ? blogUrl('es', other.data.slug) : routes.es.blog,
   en: lang === 'en' ? blogUrl('en', p.slug) : other ? blogUrl('en', other.data.slug) : routes.en.blog,
 };
+const breadcrumbs = [
+  { name: 'Blog', url: routes[lang].blog },
+  { name: p.title, url: blogUrl(lang, p.slug) },
+];
 const more = (await getPosts(lang)).filter((x) => x.id !== post.id).slice(0, 3);
 const ld = {
   '@context': 'https://schema.org', '@type': 'BlogPosting', headline: p.title, description: p.description,
-  datePublished: p.date.toISOString(), inLanguage: lang,
+  datePublished: p.date.toISOString(), dateModified: (p.updated ?? p.date).toISOString(), inLanguage: lang,
+  image: new URL('/og.png', Astro.site).href,
   author: { '@type': 'Organization', name: site.name }, publisher: { '@id': `${site.url}/#business` },
   mainEntityOfPage: new URL(blogUrl(lang, p.slug), Astro.site).href,
 };
 ---
-<Layout lang={lang} title={`${p.title} | ${site.shortName}`} description={p.description} alternates={alternates}>
+<Layout lang={lang} title={`${p.title} | ${site.shortName}`} description={p.description} alternates={alternates} breadcrumbs={breadcrumbs} modified={(p.updated ?? p.date).toISOString()}>
   <script slot="head" type="application/ld+json" set:html={JSON.stringify(ld)} />
   <article>
     <header class="bg-gradient-to-b from-sky to-white">

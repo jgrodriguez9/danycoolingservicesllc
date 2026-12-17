@@ -33,6 +33,14 @@ Agregar una ciudad o un servicio al JSON crea sus páginas en los dos idiomas au
 
 En la primera visita, si el navegador está en inglés se abre `/en/`, y si está en español se queda en `/`. Si la persona cambia de idioma con el botón ES/EN, se guarda su elección. Los buscadores no se redirigen, para que Google indexe los dos idiomas. El código está en `src/layouts/Layout.astro`.
 
+## SEO y buscadores con IA
+
+- **Sitemap**: lo arma `integrations/sitemap.mjs` al final del build (`sitemap-index.xml` y `sitemap-0.xml`). Cada URL lleva sus hreflang (es, en, x-default) y `<lastmod>`: en los artículos es su fecha (`updated` o `date`), en el resto la del último commit.
+- **llms.txt**: `src/pages/llms.txt.ts` genera `/llms.txt` con el resumen del negocio, servicios, zonas, preguntas y artículos, a partir de los mismos datos.
+- **Datos estructurados**: HVACBusiness en todas las páginas (`src/layouts/Layout.astro`), BreadcrumbList en servicios, zonas y blog, Service en cada servicio, BlogPosting en cada artículo y FAQPage solo en el inicio.
+- **Títulos**: si un título pasa de 60 caracteres, se quita " | Dany Cooling Services" del final automáticamente.
+- **Actualizar un artículo**: agrega `updated: AAAA-MM-DD` en su encabezado; cambia `dateModified` y el `<lastmod>` del sitemap.
+
 ## Blog
 
 Cada artículo tiene dos archivos, uno por idioma, unidos por el campo `key`. Para publicar uno nuevo se copia un archivo existente en `es/` y otro en `en/`, y se cambian `key`, `slug`, `title`, `description`, `date` y el texto.

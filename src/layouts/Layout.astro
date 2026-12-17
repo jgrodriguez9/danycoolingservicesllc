@@ -15,8 +15,15 @@ interface Props {
   /** Ruta de esta misma página en cada idioma, para hreflang y el botón ES/EN. */
   alternates: { es: string; en: string };
   noindex?: boolean;
+  /** Migas de pan para BreadcrumbList (sin incluir el inicio, que se agrega solo). */
+  breadcrumbs?: { name: string; url: string }[];
+  /** Fecha de última modificación (ISO). Se publica como article:modified_time y la usa el sitemap. */
+  modified?: string;
 }
-const { lang, title, description, alternates, noindex = false } = Astro.props;
+const { lang, title: rawTitle, description, alternates, noindex = false, breadcrumbs, modified } = Astro.props;
+// Si el título pasa de 60 caracteres, se quita la marca del final para que Google no lo corte.
+const brandSuffix = ` | ${site.shortName}`;
+const title = rawTitle.length > 60 && rawTitle.endsWith(brandSuffix) ? rawTitle.slice(0, -brandSuffix.length) : rawTitle;
 const abs = (path: string) => new URL(path, Astro.site).href;
 const canonical = abs(alternates[lang]);
 const other: Lang = lang === 'es' ? 'en' : 'es';
@@ -31,7 +38,10 @@ const business = {
   url: site.url,
   image: abs('/logo.svg'),
   logo: abs('/logo.svg'),
+  description: site.description[lang],
   telephone: site.phones.es.tel,
+  ...(site.foundedYear && { foundingDate: String(site.foundedYear) }),
+  hasMap: site.google.profileUrl,
   ...(site.email && { email: site.email }),
   address: { '@type': 'PostalAddress', addressLocality: site.baseCity, addressRegion: site.region, addressCountry: 'US' },
   areaServed: cities.map(({ name }) => ({ '@type': 'City', name: `${name}, FL` })),
@@ -42,6 +52,15 @@ const business = {
   ],
   openingHoursSpecification: site.hours.map((h) => ({ '@type': 'OpeningHoursSpecification', dayOfWeek: h.days, opens: h.opens, closes: h.closes })),
   sameAs: [...Object.values(site.social), site.google.profileUrl].filter(Boolean),
+};
+
+const homeUrl = lang === 'es' ? '/' : '/en/';
+const breadcrumbLd = breadcrumbs?.length && {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: [{ name: lang === 'es' ? 'Inicio' : 'Home', url: homeUrl }, ...breadcrumbs].map((b, i) => ({
+    '@type': 'ListItem', position: i + 1, name: b.name, item: abs(b.url),
+  })),
 };
 ---
 <!doctype html>
@@ -66,7 +85,9 @@ const business = {
     <meta property="og:locale" content={lang === 'es' ? 'es_US' : 'en_US'} />
     <meta property="og:image" content={abs('/og.png')} />
     <meta name="twitter:card" content="summary_large_image" />
+    {modified && <meta property="article:modified_time" content={modified} />}
     <script type="application/ld+json" set:html={JSON.stringify(business)} />
+    {breadcrumbLd && <script type="application/ld+json" set:html={JSON.stringify(breadcrumbLd)} />}
     {site.searchConsole.verification && <meta name="google-site-verification" content={site.searchConsole.verification} />}
     {/* Medición: Google Tag Manager si hay gtmId; si no, GA4 directo si hay ga4Id. Sin ID no se carga nada. */}
     {site.analytics.gtmId ? (
@@ -100,11 +121,12 @@ const business = {
     <script is:inline define:vars={{ lang, altUrl: alternates[other] }}>
       // Idioma según el navegador: en la primera visita, si el navegador está en el
       // otro idioma, se abre esa versión. Si la persona elige un idioma con el botón,
-      // se respeta su elección. Los buscadores no se redirigen.
+      // se respeta su elección. Los buscadores, las herramientas de Google
+      // (Search Console, GoogleOther) y los asistentes de IA no se redirigen.
       (function () {
         try {
           var saved = localStorage.getItem('lang');
-          var bot = /bot|crawl|spider|slurp|lighthouse|headless|preview/i.test(navigator.userAgent);
+          var bot = /bot|crawl|spider|slurp|lighthouse|headless|preview|google|bing|inspection|facebookexternalhit|whatsapp|chatgpt|openai|claude|anthropic|perplexity/i.test(navigator.userAgent);
           var want = saved || ((navigator.language || 'es').toLowerCase().indexOf('es') === 0 ? 'es' : 'en');
           if (!bot && want !== lang && (saved || !sessionStorage.getItem('langChecked'))) {
             sessionStorage.setItem('langChecked', '1');

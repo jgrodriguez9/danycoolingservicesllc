@@ -66,6 +66,8 @@ const blog = defineCollection({
     title: z.string(),
     description: z.string(),
     date: z.coerce.date(),
+    /** Fecha de la última revisión del artículo (opcional). Si falta, se usa "date". */
+    updated: z.coerce.date().optional(),
     minutes: z.number(),
     icon: z.enum(['repair', 'install', 'maintenance', 'sales', 'chat', 'pin']),
   }),

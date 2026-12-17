@@ -8,9 +8,13 @@ interface Props { lang: Lang }
 const { lang } = Astro.props;
 const t = useT(lang);
 const posts = await getPosts(lang);
-const title = lang === 'es' ? 'Blog: consejos para tu aire acondicionado en Tampa | Dany Cooling Services' : 'Blog: AC tips for Tampa homes | Dany Cooling Services';
+const title = lang === 'es' ? 'Blog de aire acondicionado en Tampa | Dany Cooling Services' : 'Blog: AC tips for Tampa homes | Dany Cooling Services';
+const description = lang === 'es'
+  ? 'Consejos sencillos para tu aire en el clima de Tampa: filtros, fugas de agua, huracanes, cómo bajar la cuenta de luz y cuándo reparar o cambiar el equipo.'
+  : 'Simple tips for your AC in the Tampa climate: filters, water leaks, hurricanes, lowering your power bill and when to repair or replace your system.';
+const breadcrumbs = [{ name: 'Blog', url: routes[lang].blog }];
 ---
-<Layout lang={lang} title={title} description={t('blog.text')} alternates={{ es: routes.es.blog, en: routes.en.blog }}>
+<Layout lang={lang} title={title} description={description} alternates={{ es: routes.es.blog, en: routes.en.blog }} breadcrumbs={breadcrumbs}>
   <section class="bg-night py-14 text-white sm:py-20">
     <div class="container-x">
       <p class="eyebrow !text-amber-400">{t('blog.eyebrow')}</p>

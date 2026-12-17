@@ -1,7 +1,7 @@
 // @ts-check
 import { defineConfig } from 'astro/config';
-import sitemap from '@astrojs/sitemap';
 import tailwindcss from '@tailwindcss/vite';
+import sitemap from './integrations/sitemap.mjs';
 
 export default defineConfig({
   site: 'https://danycoolingservices.com',
@@ -11,10 +11,7 @@ export default defineConfig({
     defaultLocale: 'es',
     routing: { prefixDefaultLocale: false },
   },
-  integrations: [
-    sitemap({
-      i18n: { defaultLocale: 'es', locales: { es: 'es-US', en: 'en-US' } },
-    }),
-  ],
+  // Sitemap propio (integrations/sitemap.mjs): hreflang y lastmod en todas las URL.
+  integrations: [sitemap()],
   vite: { plugins: [tailwindcss()] },
 });

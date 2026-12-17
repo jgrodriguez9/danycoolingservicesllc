@@ -1,6 +1,10 @@
 {
   "name": "Dany Cooling Services LLC",
   "shortName": "Dany Cooling Services",
+  "description": {
+    "es": "Empresa de aire acondicionado residencial en Tampa, FL. Reparación, instalación, mantenimiento y limpieza de ductos, con atención en español e inglés y precio claro antes de empezar.",
+    "en": "Residential air conditioning company in Tampa, FL. AC repair, installation, maintenance and air duct cleaning, with service in English and Spanish and a clear price before any work starts."
+  },
   "url": "https://danycoolingservices.com",
   "email": "",
   "phones": {
