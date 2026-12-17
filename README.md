@@ -41,6 +41,15 @@ En la primera visita, si el navegador está en inglés se abre `/en/`, y si est�
 - **Títulos**: si un título pasa de 60 caracteres, se quita " | Dany Cooling Services" del final automáticamente.
 - **Actualizar un artículo**: agrega `updated: AAAA-MM-DD` en su encabezado; cambia `dateModified` y el `<lastmod>` del sitemap.
 
+## Agentes de IA
+
+- **Markdown por negociación**: `integrations/markdown.mjs` escribe un `index.md` junto a cada página al final del build. `vercel.json` (rutas) lo sirve cuando la petición trae `Accept: text/markdown`, con `Content-Type: text/markdown` y `Vary: Accept`. Los navegadores siguen recibiendo HTML.
+- **404 para agentes**: con `Accept: text/markdown`, una página que no existe responde 404 con `/404.md` (enlaces a llms.txt y al sitemap). Los navegadores siguen viendo `404.html`.
+- **llms.txt** incluye "When to use", "When not to use" y cómo debe un agente pasarle al usuario nuestros teléfonos.
+- **Páginas de confianza**: `/nosotros/`, `/contacto/`, `/privacidad/` y sus versiones `/en/about/`, `/en/contact/`, `/en/privacy/`. `/about`, `/contact` y `/privacy` redirigen a las de inglés. La licencia y el seguro solo aparecen en Nosotros cuando se llenan `license` e `insured` en `site.json`.
+- **Pruebas**: `npm test` hace el build y revisa todo lo anterior (simula las rutas de `vercel.json` sobre `dist/`).
+- **Verificación en vivo** después de cada deploy: `npm run verify:agents -- https://danycoolingservices.com` (o la URL de un preview de Vercel).
+
 ## Blog
 
 Cada artículo tiene dos archivos, uno por idioma, unidos por el campo `key`. Para publicar uno nuevo se copia un archivo existente en `es/` y otro en `en/`, y se cambian `key`, `slug`, `title`, `description`, `date` y el texto.

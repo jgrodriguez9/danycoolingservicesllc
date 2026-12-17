@@ -40,6 +40,6 @@ const cities = (await getCollection('cities')).sort((a, b) => a.data.order - b.d
   </div>
   <div class="container-x mt-10 flex flex-col gap-2 border-t border-white/15 pt-6 text-xs sm:flex-row sm:justify-between">
     <p>© {new Date().getFullYear()} {site.name}. {t('footer.rights')}{site.license && ` · ${t('footer.license')}: ${site.license}`}</p>
-    <p class="flex gap-4"><a class="hover:text-white" href={routes[lang].blog}>{t('nav.blog')}</a><a class="hover:text-white" href={routes[lang].privacy}>{t('footer.privacy')}</a></p>
+    <p class="flex flex-wrap gap-4"><a class="hover:text-white" href={routes[lang].about}>{t('footer.about')}</a><a class="hover:text-white" href={routes[lang].contact}>{t('footer.contactPage')}</a><a class="hover:text-white" href={routes[lang].blog}>{t('nav.blog')}</a><a class="hover:text-white" href={routes[lang].privacy}>{t('footer.privacy')}</a></p>
   </div>
 </footer>

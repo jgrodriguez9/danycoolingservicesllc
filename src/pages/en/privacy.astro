@@ -3,14 +3,14 @@ import SimplePage from '@/components/SimplePage.astro';
 import { routes } from '@/i18n/ui';
 import { site } from '@/lib/site';
 ---
-<SimplePage lang="en" title="Privacy notice" alternates={{ es: routes.es.privacy, en: routes.en.privacy }}>
+<SimplePage lang="en" title="Privacy notice" alternates={{ es: routes.es.privacy, en: routes.en.privacy }} description="What information Dany Cooling Services receives when you call, message us on WhatsApp or use the quote form, how we use it and how to ask us to delete it.">
   <p>At {site.name} we respect your privacy. This notice explains what information we receive and how we use it.</p>
   <h2>What we receive</h2>
   <p>When you call us, message us on WhatsApp or fill out the quote form, we receive the information you give us: your name, phone number, city and what you tell us about your system.</p>
   <h2>How we use it</h2>
   <p>Only to reply to you, give you a quote, schedule your visit and follow up. We do not sell or share your information with other companies.</p>
   <h2>Site analytics</h2>
-  <p>We may use analytics tools to learn how many people visit the site and which buttons they use. That information does not tell us who you are.</p>
+  <p>We use Google Analytics to learn how many people visit the site, which pages they come from and which buttons they use (for example, calling or opening WhatsApp). That information is statistical and does not tell us who you are. The quote form does not store your information on this site: it builds a message and opens it in your WhatsApp so you decide whether to send it.</p>
   <h2>Contact</h2>
-  <p>If you want us to delete your information or have any questions, call us at {site.phones.en.display}.</p>
+  <p>If you want us to delete your information or have any questions, call us at {site.phones.en.display} or visit our <a class="text-brand hover:underline" href={routes.en.contact}>contact page</a>.</p>
 </SimplePage>

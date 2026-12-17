@@ -1,0 +1,94 @@
+---
+// Página "Nosotros". Solo datos confirmados del negocio (site.json y cities.json).
+// La licencia de Florida, el seguro y los años de experiencia se muestran solos
+// cuando se llenan en site.json (license, insured). No escribir datos sin confirmar.
+import { getCollection } from 'astro:content';
+import SimplePage from './SimplePage.astro';
+import CtaButtons from './CtaButtons.astro';
+import { routes, serviceUrl, cityUrl, type Lang } from '@/i18n/ui';
+import { site, hoursText } from '@/lib/site';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const services = (await getCollection('services')).sort((a, b) => a.data.order - b.data.order);
+const cities = (await getCollection('cities')).sort((a, b) => a.data.order - b.data.order);
+const fmt = (n: number) => n.toLocaleString(lang === 'es' ? 'es-US' : 'en-US');
+const asOf = new Date(`${site.google.asOf}T00:00:00Z`).toLocaleDateString(lang === 'es' ? 'es-US' : 'en-US', { year: 'numeric', month: 'long', day: 'numeric', timeZone: 'UTC' });
+const es = lang === 'es';
+const title = es ? 'Nosotros' : 'About us';
+const description = es
+  ? `${site.name}: empresa de aire acondicionado residencial registrada en Seffner, FL. Servicio en español e inglés en Tampa y alrededores.`
+  : `${site.name}: residential air conditioning company registered in Seffner, FL. Service in English and Spanish across Tampa and nearby.`;
+const ld = {
+  '@context': 'https://schema.org', '@type': 'AboutPage', inLanguage: lang,
+  name: title, url: new URL(routes[lang].about, Astro.site).href, about: { '@id': `${site.url}/#business` },
+};
+---
+<SimplePage lang={lang} title={title} description={description} alternates={{ es: routes.es.about, en: routes.en.about }} breadcrumbs={[{ name: title, url: routes[lang].about }]}>
+  <script slot="head" type="application/ld+json" set:html={JSON.stringify(ld)} />
+  {es ? (
+    <>
+      <p class="text-lg">{site.name} es la empresa de aire acondicionado de Dany. Damos servicio residencial en Tampa y sus alrededores, en español y en inglés, y te decimos el precio antes de empezar cualquier trabajo.</p>
+      <h2>Quiénes somos</h2>
+      <p>Somos una empresa local de Florida, registrada como LLC en Seffner, en el condado de Hillsborough, y trabajando desde {site.foundedYear}. Desde ahí salimos a las casas de nuestros clientes en Tampa, Brandon, Riverview, Clearwater, St. Petersburg y el resto de nuestra zona.</p>
+      <p>Muchos de nuestros clientes prefieren que les expliquen todo en español, y por eso tenemos una línea en español ({site.phones.es.display}) y otra en inglés ({site.phones.en.display}). Las dos reciben llamadas y mensajes de WhatsApp.</p>
+      <h2>Cómo trabajamos</h2>
+      <ul class="list-disc space-y-2 pl-6 text-muted">
+        <li>Revisamos el equipo y te explicamos la falla en palabras sencillas.</li>
+        <li>Te damos el precio antes de empezar. Tú decides si seguimos.</li>
+        <li>Puedes mandarnos fotos del equipo y de su etiqueta por WhatsApp antes de la visita.</li>
+        <li>En la limpieza de ductos usamos una máquina con cámara, para que veas cómo estaban y cómo quedan.</li>
+        <li>Solo hacemos trabajos residenciales: casas, apartamentos y condominios. No hacemos trabajos comerciales.</li>
+      </ul>
+      <h2>Qué hacemos</h2>
+      <ul class="list-disc space-y-2 pl-6 text-muted">
+        {services.map((s) => <li><a class="text-brand hover:underline" href={serviceUrl('es', s.data.slug.es)}>{s.data.name.es}</a>: {s.data.short.es}</li>)}
+      </ul>
+      <h2>Dónde trabajamos</h2>
+      <p>{cities.map((c, i) => <>{i > 0 && ', '}<a class="text-brand hover:underline" href={cityUrl('es', c.id)}>{c.data.name}</a></>)}. Si no ves tu ciudad, escríbenos y te decimos si llegamos.</p>
+      <h2>Lo que dicen de nosotros</h2>
+      <p>En nuestro <a class="text-brand hover:underline" href={site.google.profileUrl} rel="noopener">perfil de Google</a> tenemos {site.google.rating.toFixed(1)} estrellas con {site.google.reviewCount} opiniones, y en <a class="text-brand hover:underline" href={site.social.tiktok} rel="noopener">TikTok</a> mostramos trabajos reales a más de {fmt(site.tiktok.followers)} seguidores (datos al {asOf}).</p>
+      {(site.license || site.insured) && (
+        <>
+          <h2>Licencia y seguro</h2>
+          {site.license && <p>Licencia de contratista de Florida: {site.license}.</p>}
+          {site.insured && <p>Contamos con seguro para los trabajos que hacemos en tu casa.</p>}
+        </>
+      )}
+      <h2>Habla con nosotros</h2>
+      <p>Horario: {hoursText('es')}. También puedes ver todas las formas de <a class="text-brand hover:underline" href={routes.es.contact}>contactarnos</a>.</p>
+    </>
+  ) : (
+    <>
+      <p class="text-lg">{site.name} is Dany's air conditioning company. We provide residential service across Tampa and nearby areas, in English and Spanish, and we give you the price before any work starts.</p>
+      <h2>Who we are</h2>
+      <p>We are a local Florida business, registered as an LLC in Seffner, in Hillsborough County, and working since {site.foundedYear}. From there we drive to our customers' homes in Tampa, Brandon, Riverview, Clearwater, St. Petersburg and the rest of our service area.</p>
+      <p>Many of our customers prefer to have everything explained in Spanish, so we keep a Spanish line ({site.phones.es.display}) and an English line ({site.phones.en.display}). Both take calls and WhatsApp messages.</p>
+      <h2>How we work</h2>
+      <ul class="list-disc space-y-2 pl-6 text-muted">
+        <li>We check your system and explain the problem in plain words.</li>
+        <li>We give you the price before we start. You decide whether we go ahead.</li>
+        <li>You can send photos of your unit and its label on WhatsApp before the visit.</li>
+        <li>For duct cleaning we use a machine with a built-in camera, so you can see your ducts before and after.</li>
+        <li>We only take residential jobs: houses, apartments and condos. No commercial work.</li>
+      </ul>
+      <h2>What we do</h2>
+      <ul class="list-disc space-y-2 pl-6 text-muted">
+        {services.map((s) => <li><a class="text-brand hover:underline" href={serviceUrl('en', s.data.slug.en)}>{s.data.name.en}</a>: {s.data.short.en}</li>)}
+      </ul>
+      <h2>Where we work</h2>
+      <p>{cities.map((c, i) => <>{i > 0 && ', '}<a class="text-brand hover:underline" href={cityUrl('en', c.id)}>{c.data.name}</a></>)}. If you don't see your city, message us and we'll let you know.</p>
+      <h2>What customers say</h2>
+      <p>Our <a class="text-brand hover:underline" href={site.google.profileUrl} rel="noopener">Google profile</a> has a {site.google.rating.toFixed(1)}-star rating from {site.google.reviewCount} reviews, and on <a class="text-brand hover:underline" href={site.social.tiktok} rel="noopener">TikTok</a> we show real jobs to more than {fmt(site.tiktok.followers)} followers (as of {asOf}).</p>
+      {(site.license || site.insured) && (
+        <>
+          <h2>License and insurance</h2>
+          {site.license && <p>Florida contractor license: {site.license}.</p>}
+          {site.insured && <p>We carry insurance for the work we do in your home.</p>}
+        </>
+      )}
+      <h2>Talk to us</h2>
+      <p>Hours: {hoursText('en')}. See every way to <a class="text-brand hover:underline" href={routes.en.contact}>contact us</a>.</p>
+    </>
+  )}
+  <div class="pt-4"><CtaButtons lang={lang} /></div>
+</SimplePage>

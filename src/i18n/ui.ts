@@ -114,6 +114,8 @@ export const ui = {
     'footer.follow': 'Síguenos',
     'footer.license': 'Licencia de Florida',
     'footer.privacy': 'Privacidad',
+    'footer.about': 'Nosotros',
+    'footer.contactPage': 'Contacto',
     'footer.rights': 'Todos los derechos reservados.',
     'notfound.title': 'No encontramos esa página',
     'notfound.text': 'Puede que el enlace esté mal escrito o que la página ya no exista.',
@@ -231,6 +233,8 @@ export const ui = {
     'footer.follow': 'Follow us',
     'footer.license': 'Florida license',
     'footer.privacy': 'Privacy',
+    'footer.about': 'About us',
+    'footer.contactPage': 'Contact',
     'footer.rights': 'All rights reserved.',
     'notfound.title': "We couldn't find that page",
     'notfound.text': 'The link may be mistyped or the page may no longer exist.',
@@ -248,8 +252,8 @@ export function useT(lang: Lang) {
 
 /** Rutas base por idioma. Español vive en la raíz y el inglés en /en/. */
 export const routes = {
-  es: { home: '/', services: '/servicios/', areas: '/zonas/', blog: '/blog/', privacy: '/privacidad/' },
-  en: { home: '/en/', services: '/en/services/', areas: '/en/areas/', blog: '/en/blog/', privacy: '/en/privacy/' },
+  es: { home: '/', services: '/servicios/', areas: '/zonas/', blog: '/blog/', privacy: '/privacidad/', about: '/nosotros/', contact: '/contacto/' },
+  en: { home: '/en/', services: '/en/services/', areas: '/en/areas/', blog: '/en/blog/', privacy: '/en/privacy/', about: '/en/about/', contact: '/en/contact/' },
 } as const;
 
 export const serviceUrl = (lang: Lang, slug: string) => `${routes[lang].services}${slug}/`;

@@ -1,0 +1,61 @@
+---
+// Página de contacto: teléfonos, WhatsApp, horario, zona y formulario de cotización.
+import Layout from '@/layouts/Layout.astro';
+import QuoteForm from './QuoteForm.astro';
+import { routes, type Lang } from '@/i18n/ui';
+import { site, waLink, waGreeting, hoursText } from '@/lib/site';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const es = lang === 'es';
+const title = es ? 'Contacto' : 'Contact us';
+const description = es
+  ? `Llama o escribe por WhatsApp a ${site.name}: ${site.phones.es.display} en español y ${site.phones.en.display} en inglés. Horario: ${hoursText('es')}.`
+  : `Call or WhatsApp ${site.name}: ${site.phones.en.display} in English and ${site.phones.es.display} in Spanish. ${hoursText('en')}.`;
+const ld = {
+  '@context': 'https://schema.org', '@type': 'ContactPage', inLanguage: lang,
+  name: title, url: new URL(routes[lang].contact, Astro.site).href, about: { '@id': `${site.url}/#business` },
+};
+const link = 'text-brand hover:underline';
+---
+<Layout lang={lang} title={`${title} | ${site.shortName}`} description={description} alternates={{ es: routes.es.contact, en: routes.en.contact }} breadcrumbs={[{ name: title, url: routes[lang].contact }]}>
+  <script slot="head" type="application/ld+json" set:html={JSON.stringify(ld)} />
+  <section class="section">
+    <div class="container-x max-w-3xl space-y-4 [&_h2]:mt-8 [&_h2]:text-xl [&_p]:text-muted">
+      <h1 class="text-4xl">{title}</h1>
+      {es ? (
+        <>
+          <p class="text-lg">Escríbenos o llámanos y te contestamos lo antes posible. Si nos mandas una foto del equipo y de su etiqueta por WhatsApp, podemos orientarte desde antes de la visita.</p>
+          <h2>Teléfono y WhatsApp</h2>
+          <ul class="space-y-2 text-muted">
+            <li>En español: <a class={link} href={`tel:${site.phones.es.tel}`} data-track="call">{site.phones.es.display}</a> · <a class={link} href={waLink('es', waGreeting('es'))} target="_blank" rel="noopener" data-track="whatsapp">WhatsApp</a></li>
+            <li>En inglés: <a class={link} href={`tel:${site.phones.en.tel}`} data-track="call">{site.phones.en.display}</a> · <a class={link} href={waLink('en', waGreeting('en'))} target="_blank" rel="noopener" data-track="whatsapp">WhatsApp</a></li>
+            {site.email && <li>Correo: <a class={link} href={`mailto:${site.email}`}>{site.email}</a></li>}
+          </ul>
+          <h2>Horario</h2>
+          <p class="first-letter:uppercase">{hoursText('es')} (hora del este).</p>
+          <h2>Zona de servicio</h2>
+          <p>Vamos a tu casa en Tampa, Seffner, Brandon, Valrico, Riverview, Dover, Plant City, Lakeland, Spring Hill, Clearwater y St. Petersburg. Solo hacemos trabajos residenciales. Nuestra empresa está registrada en Seffner, FL.</p>
+          <h2>Otros lugares donde encontrarnos</h2>
+          <p><a class={link} href={site.google.profileUrl} rel="noopener">Perfil de Google</a>, <a class={link} href={site.social.facebook} rel="noopener">Facebook</a>, <a class={link} href={site.social.instagram} rel="noopener">Instagram</a> y <a class={link} href={site.social.tiktok} rel="noopener">TikTok</a>. Para saber más de la empresa, visita <a class={link} href={routes.es.about}>Nosotros</a>.</p>
+        </>
+      ) : (
+        <>
+          <p class="text-lg">Call or message us and we'll get back to you as soon as possible. If you send a photo of your unit and its label on WhatsApp, we can point you in the right direction before the visit.</p>
+          <h2>Phone and WhatsApp</h2>
+          <ul class="space-y-2 text-muted">
+            <li>English: <a class={link} href={`tel:${site.phones.en.tel}`} data-track="call">{site.phones.en.display}</a> · <a class={link} href={waLink('en', waGreeting('en'))} target="_blank" rel="noopener" data-track="whatsapp">WhatsApp</a></li>
+            <li>Spanish: <a class={link} href={`tel:${site.phones.es.tel}`} data-track="call">{site.phones.es.display}</a> · <a class={link} href={waLink('es', waGreeting('es'))} target="_blank" rel="noopener" data-track="whatsapp">WhatsApp</a></li>
+            {site.email && <li>Email: <a class={link} href={`mailto:${site.email}`}>{site.email}</a></li>}
+          </ul>
+          <h2>Hours</h2>
+          <p>{hoursText('en')} (Eastern Time).</p>
+          <h2>Service area</h2>
+          <p>We come to your home in Tampa, Seffner, Brandon, Valrico, Riverview, Dover, Plant City, Lakeland, Spring Hill, Clearwater and St. Petersburg. Residential jobs only. Our company is registered in Seffner, FL.</p>
+          <h2>Find us elsewhere</h2>
+          <p><a class={link} href={site.google.profileUrl} rel="noopener">Google profile</a>, <a class={link} href={site.social.facebook} rel="noopener">Facebook</a>, <a class={link} href={site.social.instagram} rel="noopener">Instagram</a> and <a class={link} href={site.social.tiktok} rel="noopener">TikTok</a>. To learn more about the company, see <a class={link} href={routes.en.about}>About us</a>.</p>
+        </>
+      )}
+    </div>
+  </section>
+  <QuoteForm lang={lang} />
+</Layout>

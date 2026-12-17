@@ -1,10 +1,15 @@
 ---
 import Layout from '@/layouts/Layout.astro';
 import type { Lang } from '@/i18n/ui';
-interface Props { lang: Lang; title: string; alternates: { es: string; en: string }; noindex?: boolean }
-const { lang, title, alternates, noindex } = Astro.props;
+interface Props {
+  lang: Lang; title: string; alternates: { es: string; en: string }; noindex?: boolean;
+  /** Meta description. Si falta, se usa el título. */
+  description?: string;
+  breadcrumbs?: { name: string; url: string }[];
+}
+const { lang, title, alternates, noindex, description, breadcrumbs } = Astro.props;
 ---
-<Layout lang={lang} title={`${title} | Dany Cooling Services`} description={title} alternates={alternates} noindex={noindex}>
+<Layout lang={lang} title={`${title} | Dany Cooling Services`} description={description ?? title} alternates={alternates} noindex={noindex} breadcrumbs={breadcrumbs}>
   <section class="section">
     <div class="container-x max-w-3xl space-y-4 [&_h2]:mt-8 [&_h2]:text-xl [&_p]:text-muted">
       <h1 class="text-4xl">{title}</h1>

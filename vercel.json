@@ -1,0 +1,31 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "routes": [
+    { "src": "^/about/?$", "status": 308, "headers": { "Location": "/en/about/" } },
+    { "src": "^/contact/?$", "status": 308, "headers": { "Location": "/en/contact/" } },
+    { "src": "^/privacy/?$", "status": 308, "headers": { "Location": "/en/privacy/" } },
+    { "src": "^/(.*)$", "headers": { "Vary": "Accept" }, "continue": true },
+    { "src": "^/(.*\\.md)$", "headers": { "Content-Type": "text/markdown; charset=utf-8" }, "continue": true },
+    {
+      "src": "^/((?:[^/.]+/)*)$",
+      "has": [{ "type": "header", "key": "accept", "value": "(.*)text/markdown(.*)" }],
+      "headers": { "Content-Type": "text/markdown; charset=utf-8" },
+      "dest": "/$1index.md"
+    },
+    {
+      "src": "^/((?:[^/.]+/)*[^/.]+)$",
+      "has": [{ "type": "header", "key": "accept", "value": "(.*)text/markdown(.*)" }],
+      "headers": { "Content-Type": "text/markdown; charset=utf-8" },
+      "dest": "/$1/index.md"
+    },
+    { "handle": "filesystem" },
+    {
+      "src": "^/.*$",
+      "has": [{ "type": "header", "key": "accept", "value": "(.*)text/markdown(.*)" }],
+      "status": 404,
+      "headers": { "Content-Type": "text/markdown; charset=utf-8" },
+      "dest": "/404.md"
+    },
+    { "src": "^/.*$", "status": 404, "dest": "/404.html" }
+  ]
+}

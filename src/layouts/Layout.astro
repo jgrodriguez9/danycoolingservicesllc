@@ -6,7 +6,8 @@ import ContactConfirm from '@/components/ContactConfirm.astro';
 import StickyBar from '@/components/StickyBar.astro';
 import { site } from '@/lib/site';
 import cities from '@/content/cities.json';
-import type { Lang } from '@/i18n/ui';
+import services from '@/content/services.json';
+import { serviceUrl, type Lang } from '@/i18n/ui';
 
 interface Props {
   lang: Lang;
@@ -46,6 +47,19 @@ const business = {
   address: { '@type': 'PostalAddress', addressLocality: site.baseCity, addressRegion: site.region, addressCountry: 'US' },
   areaServed: cities.map(({ name }) => ({ '@type': 'City', name: `${name}, FL` })),
   knowsLanguage: ['es', 'en'],
+  // Términos de producto: los usan buscadores y agentes para asociar la marca con lo que vende.
+  knowsAbout: [
+    ...[...services].sort((a, b) => a.order - b.order).map((s) => s.name[lang]),
+    ...(lang === 'es' ? ['Aire acondicionado', 'Mini split', 'Aire acondicionado central'] : ['Air conditioning', 'Mini split', 'Central air conditioning', 'HVAC']),
+  ],
+  hasOfferCatalog: {
+    '@type': 'OfferCatalog',
+    name: lang === 'es' ? 'Servicios de aire acondicionado' : 'Air conditioning services',
+    itemListElement: [...services].sort((a, b) => a.order - b.order).map((s) => ({
+      '@type': 'Offer',
+      itemOffered: { '@type': 'Service', name: s.name[lang], serviceType: s.name[lang], url: abs(serviceUrl(lang, s.slug[lang])) },
+    })),
+  },
   contactPoint: [
     { '@type': 'ContactPoint', telephone: site.phones.es.tel, contactType: 'customer service', availableLanguage: 'Spanish' },
     { '@type': 'ContactPoint', telephone: site.phones.en.tel, contactType: 'customer service', availableLanguage: 'English' },
@@ -74,6 +88,8 @@ const breadcrumbLd = breadcrumbs?.length && {
     <link rel="alternate" hreflang="es" href={abs(alternates.es)} />
     <link rel="alternate" hreflang="en" href={abs(alternates.en)} />
     <link rel="alternate" hreflang="x-default" href={abs(alternates.es)} />
+    {/* Versión en Markdown de esta página para agentes de IA (también por Accept: text/markdown). */}
+    {!noindex && <link rel="alternate" type="text/markdown" href={`${alternates[lang]}index.md`} />}
     {noindex && <meta name="robots" content="noindex" />}
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="theme-color" content="#1f4492" />
