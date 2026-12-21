@@ -14,6 +14,9 @@ const cities = (await getCollection('cities')).sort((a, b) => a.data.order - b.d
 const fmt = (n: number) => n.toLocaleString(lang === 'es' ? 'es-US' : 'en-US');
 const asOf = new Date(`${site.google.asOf}T00:00:00Z`).toLocaleDateString(lang === 'es' ? 'es-US' : 'en-US', { year: 'numeric', month: 'long', day: 'numeric', timeZone: 'UTC' });
 const es = lang === 'es';
+const vanAlt = es
+  ? 'Van blanca de Dany Cooling Services con el letrero de la empresa en la puerta lateral'
+  : 'White Dany Cooling Services van with the company sign on the side door';
 const title = es ? 'Nosotros' : 'About us';
 const description = es
   ? `${site.name}: empresa de aire acondicionado residencial registrada en Seffner, FL. Servicio en español e inglés en Tampa y alrededores.`
@@ -25,6 +28,7 @@ const ld = {
 ---
 <SimplePage lang={lang} title={title} description={description} alternates={{ es: routes.es.about, en: routes.en.about }} breadcrumbs={[{ name: title, url: routes[lang].about }]}>
   <script slot="head" type="application/ld+json" set:html={JSON.stringify(ld)} />
+  <img src="/van.webp" srcset="/van-sm.webp 768w, /van.webp 1344w" sizes="(min-width: 768px) 720px, 100vw" alt={vanAlt} width="1344" height="756" decoding="async" class="h-auto w-full rounded-2xl" />
   {es ? (
     <>
       <p class="text-lg">{site.name} es la empresa de aire acondicionado de Dany. Damos servicio residencial en Tampa y sus alrededores, en español y en inglés, y te decimos el precio antes de empezar cualquier trabajo.</p>
