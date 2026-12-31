@@ -15,6 +15,9 @@ const ld = {
   '@context': 'https://schema.org', '@type': 'ContactPage', inLanguage: lang,
   name: title, url: new URL(routes[lang].contact, Astro.site).href, about: { '@id': `${site.url}/#business` },
 };
+const vanAlt = es
+  ? 'Van blanca de Dany Cooling Services con el letrero de la empresa en la puerta lateral'
+  : 'White Dany Cooling Services van with the company sign on the side door';
 const link = 'text-brand hover:underline';
 ---
 <Layout lang={lang} title={`${title} | ${site.shortName}`} description={description} alternates={{ es: routes.es.contact, en: routes.en.contact }} breadcrumbs={[{ name: title, url: routes[lang].contact }]}>
@@ -31,6 +34,7 @@ const link = 'text-brand hover:underline';
             <li>En inglés: <a class={link} href={`tel:${site.phones.en.tel}`} data-track="call">{site.phones.en.display}</a> · <a class={link} href={waLink('en', waGreeting('en'))} target="_blank" rel="noopener" data-track="whatsapp">WhatsApp</a></li>
             {site.email && <li>Correo: <a class={link} href={`mailto:${site.email}`}>{site.email}</a></li>}
           </ul>
+          <img src="/van.webp" srcset="/van-sm.webp 768w, /van.webp 1344w" sizes="(min-width: 768px) 720px, 100vw" alt={vanAlt} width="1344" height="756" loading="lazy" decoding="async" class="mt-8 h-auto w-full rounded-2xl" />
           <h2>Horario</h2>
           <p class="first-letter:uppercase">{hoursText('es')} (hora del este).</p>
           <h2>Zona de servicio</h2>
@@ -47,6 +51,7 @@ const link = 'text-brand hover:underline';
             <li>Spanish: <a class={link} href={`tel:${site.phones.es.tel}`} data-track="call">{site.phones.es.display}</a> · <a class={link} href={waLink('es', waGreeting('es'))} target="_blank" rel="noopener" data-track="whatsapp">WhatsApp</a></li>
             {site.email && <li>Email: <a class={link} href={`mailto:${site.email}`}>{site.email}</a></li>}
           </ul>
+          <img src="/van.webp" srcset="/van-sm.webp 768w, /van.webp 1344w" sizes="(min-width: 768px) 720px, 100vw" alt={vanAlt} width="1344" height="756" loading="lazy" decoding="async" class="mt-8 h-auto w-full rounded-2xl" />
           <h2>Hours</h2>
           <p>{hoursText('en')} (Eastern Time).</p>
           <h2>Service area</h2>
